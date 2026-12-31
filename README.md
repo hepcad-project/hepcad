@@ -8,7 +8,7 @@ Together, these components make it possible to use engineering geometry in simul
 
 ## Key features
 
-- **Automatic geometry recognition.** Standard shapes such as boxes, tubes, cones, spheres, tori, polycones, extrusions and trapezoids, including their Boolean combinations, are identified and converted into native CSG solids. Recognition is validated against the original CAD geometry. In a corpus of 4,799 production detector parts, 96.7% are recognised as native CSG solids and 99.7% receive an exact representation.
+- **Automatic geometry recognition.** Standard shapes such as boxes, tubes, cones, spheres, tori, polycones, extrusions and trapezoids, including their Boolean combinations, are identified and converted into native CSG solids. Recognition is validated against the original CAD geometry. In tests on the ALICE Run 3 detector geometry, exported to STEP and converted back, close to 100% of the parts received an exact representation, most of them as native CSG solids.
 
 - **Navigation on exact CAD surfaces.** Unlike conventional CAD-to-simulation conversion approaches that rely primarily on tessellated representations, HEPCad introduces dedicated solid implementations that navigate directly on the original CAD surfaces. This includes planes, cylinders, cones, spheres, tori and free-form B-spline surfaces, without introducing faceting errors. Thin structures, coatings and other geometrical details can therefore retain their original dimensions and shape.
 
