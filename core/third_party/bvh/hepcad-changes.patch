@@ -1,0 +1,569 @@
+diff -ru upstream/v2/bbox.h hepcad/v2/bbox.h
+--- upstream/v2/bbox.h	2026-10-16 12:15:04.000000000 +0200
++++ hepcad/v2/bbox.h	2026-10-16 12:15:04.000000000 +0200
+@@ -1,12 +1,12 @@
+-#ifndef BVH_V2_BBOX_H
+-#define BVH_V2_BBOX_H
++#ifndef HEPCAD_BVH_V2_BBOX_H
++#define HEPCAD_BVH_V2_BBOX_H
+ 
+-#include "bvh/v2/vec.h"
+-#include "bvh/v2/utils.h"
++#include "hepcad/third_party/bvh/v2/vec.h"
++#include "hepcad/third_party/bvh/v2/utils.h"
+ 
+ #include <limits>
+ 
+-namespace bvh::v2 {
++namespace bvh::v2 { inline namespace hepcad {
+ 
+ template <typename T, size_t N>
+ struct BBox {
+@@ -44,6 +44,6 @@
+     }
+ };
+ 
+-} // namespace bvh::v2
++} } // namespace bvh::v2::hepcad
+ 
+ #endif
+diff -ru upstream/v2/binned_sah_builder.h hepcad/v2/binned_sah_builder.h
+--- upstream/v2/binned_sah_builder.h	2026-10-16 12:15:04.000000000 +0200
++++ hepcad/v2/binned_sah_builder.h	2026-10-16 12:15:04.000000000 +0200
+@@ -1,7 +1,7 @@
+-#ifndef BVH_V2_BINNED_SAH_BUILDER_H
+-#define BVH_V2_BINNED_SAH_BUILDER_H
++#ifndef HEPCAD_BVH_V2_BINNED_SAH_BUILDER_H
++#define HEPCAD_BVH_V2_BINNED_SAH_BUILDER_H
+ 
+-#include "bvh/v2/top_down_sah_builder.h"
++#include "hepcad/third_party/bvh/v2/top_down_sah_builder.h"
+ 
+ #include <stack>
+ #include <tuple>
+@@ -10,7 +10,7 @@
+ #include <numeric>
+ #include <cassert>
+ 
+-namespace bvh::v2 {
++namespace bvh::v2 { inline namespace hepcad {
+ 
+ /// Single-threaded top-down builder that partitions primitives based on a binned approximation of
+ /// the Surface Area Heuristic (SAH). This builder is inspired by
+@@ -156,6 +156,6 @@
+     }
+ };
+ 
+-} // namespace bvh::v2
++} } // namespace bvh::v2::hepcad
+ 
+ #endif
+diff -ru upstream/v2/bvh.h hepcad/v2/bvh.h
+--- upstream/v2/bvh.h	2026-10-16 12:15:04.000000000 +0200
++++ hepcad/v2/bvh.h	2026-10-16 12:15:04.000000000 +0200
+@@ -1,7 +1,7 @@
+-#ifndef BVH_V2_BVH_H
+-#define BVH_V2_BVH_H
++#ifndef HEPCAD_BVH_V2_BVH_H
++#define HEPCAD_BVH_V2_BVH_H
+ 
+-#include "bvh/v2/node.h"
++#include "hepcad/third_party/bvh/v2/node.h"
+ 
+ #include <cstddef>
+ #include <iterator>
+@@ -11,7 +11,7 @@
+ #include <tuple>
+ #include <algorithm>
+ 
+-namespace bvh::v2 {
++namespace bvh::v2 { inline namespace hepcad {
+ 
+ template <typename Node>
+ struct Bvh {
+@@ -241,6 +241,6 @@
+     return bvh;
+ }
+ 
+-} // namespace bvh::v2
++} } // namespace bvh::v2::hepcad
+ 
+ #endif
+diff -ru upstream/v2/default_builder.h hepcad/v2/default_builder.h
+--- upstream/v2/default_builder.h	2026-10-16 12:15:04.000000000 +0200
++++ hepcad/v2/default_builder.h	2026-10-16 12:15:04.000000000 +0200
+@@ -1,13 +1,13 @@
+-#ifndef BVH_V2_DEFAULT_BUILDER_H
+-#define BVH_V2_DEFAULT_BUILDER_H
++#ifndef HEPCAD_BVH_V2_DEFAULT_BUILDER_H
++#define HEPCAD_BVH_V2_DEFAULT_BUILDER_H
+ 
+-#include "bvh/v2/mini_tree_builder.h"
+-#include "bvh/v2/sweep_sah_builder.h"
+-#include "bvh/v2/binned_sah_builder.h"
+-#include "bvh/v2/reinsertion_optimizer.h"
+-#include "bvh/v2/thread_pool.h"
++#include "hepcad/third_party/bvh/v2/mini_tree_builder.h"
++#include "hepcad/third_party/bvh/v2/sweep_sah_builder.h"
++#include "hepcad/third_party/bvh/v2/binned_sah_builder.h"
++#include "hepcad/third_party/bvh/v2/reinsertion_optimizer.h"
++#include "hepcad/third_party/bvh/v2/thread_pool.h"
+ 
+-namespace bvh::v2 {
++namespace bvh::v2 { inline namespace hepcad {
+ 
+ /// This builder is only a wrapper around all the other builders, which selects the best builder
+ /// depending on the desired BVH quality and whether a multi-threaded build is desired.
+@@ -73,6 +73,6 @@
+     }
+ };
+ 
+-} // namespace bvh::v2
++} } // namespace bvh::v2::hepcad
+ 
+ #endif
+diff -ru upstream/v2/executor.h hepcad/v2/executor.h
+--- upstream/v2/executor.h	2026-10-16 12:15:04.000000000 +0200
++++ hepcad/v2/executor.h	2026-10-16 12:15:04.000000000 +0200
+@@ -1,13 +1,13 @@
+-#ifndef BVH_V2_EXECUTOR_H
+-#define BVH_V2_EXECUTOR_H
++#ifndef HEPCAD_BVH_V2_EXECUTOR_H
++#define HEPCAD_BVH_V2_EXECUTOR_H
+ 
+-#include "bvh/v2/thread_pool.h"
++#include "hepcad/third_party/bvh/v2/thread_pool.h"
+ 
+ #include <cstddef>
+ #include <algorithm>
+ #include <vector>
+ 
+-namespace bvh::v2 {
++namespace bvh::v2 { inline namespace hepcad {
+ 
+ /// Helper object that provides iteration and reduction over one-dimensional ranges.
+ template <typename Derived>
+@@ -86,6 +86,6 @@
+     }
+ };
+ 
+-} // namespace bvh::v2
++} } // namespace bvh::v2::hepcad
+ 
+ #endif
+diff -ru upstream/v2/index.h hepcad/v2/index.h
+--- upstream/v2/index.h	2026-10-16 12:15:04.000000000 +0200
++++ hepcad/v2/index.h	2026-10-16 12:15:04.000000000 +0200
+@@ -1,12 +1,12 @@
+-#ifndef BVH_V2_INDEX_H
+-#define BVH_V2_INDEX_H
++#ifndef HEPCAD_BVH_V2_INDEX_H
++#define HEPCAD_BVH_V2_INDEX_H
+ 
+-#include "bvh/v2/utils.h"
++#include "hepcad/third_party/bvh/v2/utils.h"
+ 
+ #include <cassert>
+ #include <cstddef>
+ 
+-namespace bvh::v2 {
++namespace bvh::v2 { inline namespace hepcad {
+ 
+ /// Packed index data structure. This index can either refer to a range of primitives for a BVH
+ /// leaf, or to the children of a BVH node. In either case, the index corresponds to a contiguous
+@@ -81,6 +81,6 @@
+     }
+ };
+ 
+-} // namespace bvh::v2
++} } // namespace bvh::v2::hepcad
+ 
+ #endif
+diff -ru upstream/v2/mini_tree_builder.h hepcad/v2/mini_tree_builder.h
+--- upstream/v2/mini_tree_builder.h	2026-10-16 12:15:04.000000000 +0200
++++ hepcad/v2/mini_tree_builder.h	2026-10-16 12:15:04.000000000 +0200
+@@ -1,10 +1,10 @@
+-#ifndef BVH_V2_MINI_TREE_BUILDER_H
+-#define BVH_V2_MINI_TREE_BUILDER_H
++#ifndef HEPCAD_BVH_V2_MINI_TREE_BUILDER_H
++#define HEPCAD_BVH_V2_MINI_TREE_BUILDER_H
+ 
+-#include "bvh/v2/sweep_sah_builder.h"
+-#include "bvh/v2/binned_sah_builder.h"
+-#include "bvh/v2/thread_pool.h"
+-#include "bvh/v2/executor.h"
++#include "hepcad/third_party/bvh/v2/sweep_sah_builder.h"
++#include "hepcad/third_party/bvh/v2/binned_sah_builder.h"
++#include "hepcad/third_party/bvh/v2/thread_pool.h"
++#include "hepcad/third_party/bvh/v2/executor.h"
+ 
+ #include <stack>
+ #include <tuple>
+@@ -13,7 +13,7 @@
+ #include <numeric>
+ #include <cassert>
+ 
+-namespace bvh::v2 {
++namespace bvh::v2 { inline namespace hepcad {
+ 
+ /// Multi-threaded top-down builder that partitions primitives using a grid. Multiple instances
+ /// of a single-threaded builder are run in parallel on that partition, generating many small
+@@ -311,6 +311,6 @@
+     }
+ };
+ 
+-} // namespace bvh::v2
++} } // namespace bvh::v2::hepcad
+ 
+ #endif
+diff -ru upstream/v2/node.h hepcad/v2/node.h
+--- upstream/v2/node.h	2026-10-16 12:15:04.000000000 +0200
++++ hepcad/v2/node.h	2026-10-16 12:15:04.000000000 +0200
+@@ -1,17 +1,17 @@
+-#ifndef BVH_V2_NODE_H
+-#define BVH_V2_NODE_H
++#ifndef HEPCAD_BVH_V2_NODE_H
++#define HEPCAD_BVH_V2_NODE_H
+ 
+-#include "bvh/v2/index.h"
+-#include "bvh/v2/vec.h"
+-#include "bvh/v2/bbox.h"
+-#include "bvh/v2/ray.h"
+-#include "bvh/v2/stream.h"
++#include "hepcad/third_party/bvh/v2/index.h"
++#include "hepcad/third_party/bvh/v2/vec.h"
++#include "hepcad/third_party/bvh/v2/bbox.h"
++#include "hepcad/third_party/bvh/v2/ray.h"
++#include "hepcad/third_party/bvh/v2/stream.h"
+ 
+ #include <cassert>
+ #include <array>
+ #include <limits>
+ 
+-namespace bvh::v2 {
++namespace bvh::v2 { inline namespace hepcad {
+ 
+ /// Binary BVH node, containing its bounds and an index into its children or the primitives it
+ /// contains. By definition, inner BVH nodes do not contain primitives; only leaves do.
+@@ -117,6 +117,6 @@
+     }
+ };
+ 
+-} // namespace bvh::v2
++} } // namespace bvh::v2::hepcad
+ 
+ #endif
+diff -ru upstream/v2/platform.h hepcad/v2/platform.h
+--- upstream/v2/platform.h	2026-10-16 12:15:04.000000000 +0200
++++ hepcad/v2/platform.h	2026-10-16 12:15:04.000000000 +0200
+@@ -1,5 +1,5 @@
+-#ifndef BVH_V2_PLATFORM_H
+-#define BVH_V2_PLATFORM_H
++#ifndef HEPCAD_BVH_V2_PLATFORM_H
++#define HEPCAD_BVH_V2_PLATFORM_H
+ 
+ #if defined(__clang__)
+ #define BVH_CLANG_ENABLE_FP_CONTRACT \
+diff -ru upstream/v2/ray.h hepcad/v2/ray.h
+--- upstream/v2/ray.h	2026-10-16 12:15:04.000000000 +0200
++++ hepcad/v2/ray.h	2026-10-16 12:15:04.000000000 +0200
+@@ -1,9 +1,9 @@
+-#ifndef BVH_V2_RAY_H
+-#define BVH_V2_RAY_H
++#ifndef HEPCAD_BVH_V2_RAY_H
++#define HEPCAD_BVH_V2_RAY_H
+ 
+-#include "bvh/v2/vec.h"
++#include "hepcad/third_party/bvh/v2/vec.h"
+ 
+-namespace bvh::v2 {
++namespace bvh::v2 { inline namespace hepcad {
+ 
+ struct Octant {
+     uint32_t value = 0;
+@@ -48,6 +48,6 @@
+     }
+ };
+ 
+-} // namespace bvh::v2
++} } // namespace bvh::v2::hepcad
+ 
+ #endif
+diff -ru upstream/v2/reinsertion_optimizer.h hepcad/v2/reinsertion_optimizer.h
+--- upstream/v2/reinsertion_optimizer.h	2026-10-16 12:15:04.000000000 +0200
++++ hepcad/v2/reinsertion_optimizer.h	2026-10-16 12:15:04.000000000 +0200
+@@ -1,14 +1,14 @@
+-#ifndef BVH_V2_REINSERTION_OPTIMIZER_H
+-#define BVH_V2_REINSERTION_OPTIMIZER_H
++#ifndef HEPCAD_BVH_V2_REINSERTION_OPTIMIZER_H
++#define HEPCAD_BVH_V2_REINSERTION_OPTIMIZER_H
+ 
+-#include "bvh/v2/bvh.h"
+-#include "bvh/v2/thread_pool.h"
+-#include "bvh/v2/executor.h"
++#include "hepcad/third_party/bvh/v2/bvh.h"
++#include "hepcad/third_party/bvh/v2/thread_pool.h"
++#include "hepcad/third_party/bvh/v2/executor.h"
+ 
+ #include <vector>
+ #include <algorithm>
+ 
+-namespace bvh::v2 {
++namespace bvh::v2 { inline namespace hepcad {
+ 
+ template <typename Node>
+ class ReinsertionOptimizer {
+@@ -267,6 +267,6 @@
+     }
+ };
+ 
+-} // namespace bvh::v2
++} } // namespace bvh::v2::hepcad
+ 
+ #endif
+diff -ru upstream/v2/split_heuristic.h hepcad/v2/split_heuristic.h
+--- upstream/v2/split_heuristic.h	2026-10-16 12:15:04.000000000 +0200
++++ hepcad/v2/split_heuristic.h	2026-10-16 12:15:04.000000000 +0200
+@@ -1,12 +1,12 @@
+-#ifndef BVH_V2_SPLIT_HEURISTIC_H
+-#define BVH_V2_SPLIT_HEURISTIC_H
++#ifndef HEPCAD_BVH_V2_SPLIT_HEURISTIC_H
++#define HEPCAD_BVH_V2_SPLIT_HEURISTIC_H
+ 
+-#include "bvh/v2/bbox.h"
+-#include "bvh/v2/utils.h"
++#include "hepcad/third_party/bvh/v2/bbox.h"
++#include "hepcad/third_party/bvh/v2/utils.h"
+ 
+ #include <cstddef>
+ 
+-namespace bvh::v2 {
++namespace bvh::v2 { inline namespace hepcad {
+ 
+ template <typename T>
+ class SplitHeuristic {
+@@ -43,6 +43,6 @@
+     T cost_ratio_;
+ };
+ 
+-} // namespace bvh::v2
++} } // namespace bvh::v2::hepcad
+ 
+ #endif
+diff -ru upstream/v2/stack.h hepcad/v2/stack.h
+--- upstream/v2/stack.h	2026-10-16 12:15:04.000000000 +0200
++++ hepcad/v2/stack.h	2026-10-16 12:15:04.000000000 +0200
+@@ -1,10 +1,10 @@
+-#ifndef BVH_V2_STACK_H
+-#define BVH_V2_STACK_H
++#ifndef HEPCAD_BVH_V2_STACK_H
++#define HEPCAD_BVH_V2_STACK_H
+ 
+ #include <vector>
+ #include <cassert>
+ 
+-namespace bvh::v2 {
++namespace bvh::v2 { inline namespace hepcad {
+ 
+ /// Fixed-size stack that can be used for a BVH traversal.
+ template <typename T, unsigned Capacity>
+@@ -45,6 +45,6 @@
+     }
+ };
+ 
+-} // namespace bvh::v2
++} } // namespace bvh::v2::hepcad
+ 
+ #endif
+diff -ru upstream/v2/stream.h hepcad/v2/stream.h
+--- upstream/v2/stream.h	2026-10-16 12:15:04.000000000 +0200
++++ hepcad/v2/stream.h	2026-10-16 12:15:04.000000000 +0200
+@@ -1,10 +1,10 @@
+-#ifndef BVH_V2_STREAM_H
+-#define BVH_V2_STREAM_H
++#ifndef HEPCAD_BVH_V2_STREAM_H
++#define HEPCAD_BVH_V2_STREAM_H
+ 
+ #include <istream>
+ #include <ostream>
+ 
+-namespace bvh::v2 {
++namespace bvh::v2 { inline namespace hepcad {
+ 
+ /// Stream of data that can be used to deserialize data structures.
+ class InputStream {
+@@ -70,6 +70,6 @@
+     }
+ };
+ 
+-} // namespace bvh::v2
++} } // namespace bvh::v2::hepcad
+ 
+ #endif
+diff -ru upstream/v2/sweep_sah_builder.h hepcad/v2/sweep_sah_builder.h
+--- upstream/v2/sweep_sah_builder.h	2026-10-16 12:15:04.000000000 +0200
++++ hepcad/v2/sweep_sah_builder.h	2026-10-16 12:15:04.000000000 +0200
+@@ -1,7 +1,7 @@
+-#ifndef BVH_V2_SWEEP_SAH_BUILDER_H
+-#define BVH_V2_SWEEP_SAH_BUILDER_H
++#ifndef HEPCAD_BVH_V2_SWEEP_SAH_BUILDER_H
++#define HEPCAD_BVH_V2_SWEEP_SAH_BUILDER_H
+ 
+-#include "bvh/v2/top_down_sah_builder.h"
++#include "hepcad/third_party/bvh/v2/top_down_sah_builder.h"
+ 
+ #include <stack>
+ #include <tuple>
+@@ -10,7 +10,7 @@
+ #include <numeric>
+ #include <cassert>
+ 
+-namespace bvh::v2 {
++namespace bvh::v2 { inline namespace hepcad {
+ 
+ /// Single-threaded top-down builder that partitions primitives based on the Surface
+ /// Area Heuristic (SAH). Primitives are only sorted once along each axis.
+@@ -51,8 +51,8 @@
+         std::span<const Vec> centers,
+         const Config& config)
+         : TopDownSahBuilder<Node>(bboxes, centers, config)
++        , marks_(bboxes.size())
+     {
+-        marks_.resize(bboxes.size());
+         accum_.resize(bboxes.size());
+         for (size_t axis = 0; axis < Node::dimension; ++axis) {
+             prim_ids_[axis].resize(bboxes.size());
+@@ -139,6 +139,6 @@
+     }
+ };
+ 
+-} // namespace bvh::v2
++} } // namespace bvh::v2::hepcad
+ 
+ #endif
+diff -ru upstream/v2/thread_pool.h hepcad/v2/thread_pool.h
+--- upstream/v2/thread_pool.h	2026-10-16 12:15:04.000000000 +0200
++++ hepcad/v2/thread_pool.h	2026-10-16 12:15:04.000000000 +0200
+@@ -1,5 +1,5 @@
+-#ifndef BVH_V2_THREAD_POOL_H
+-#define BVH_V2_THREAD_POOL_H
++#ifndef HEPCAD_BVH_V2_THREAD_POOL_H
++#define HEPCAD_BVH_V2_THREAD_POOL_H
+ 
+ #include <condition_variable>
+ #include <cstddef>
+@@ -12,7 +12,7 @@
+ #include <utility>
+ #include <vector>
+ 
+-namespace bvh::v2 {
++namespace bvh::v2 { inline namespace hepcad {
+ 
+ class ThreadPool {
+ public:
+@@ -142,6 +142,6 @@
+         thread.join();
+ }
+ 
+-} // namespace bvh::v2
++} } // namespace bvh::v2::hepcad
+ 
+ #endif
+diff -ru upstream/v2/top_down_sah_builder.h hepcad/v2/top_down_sah_builder.h
+--- upstream/v2/top_down_sah_builder.h	2026-10-16 12:15:04.000000000 +0200
++++ hepcad/v2/top_down_sah_builder.h	2026-10-16 12:15:04.000000000 +0200
+@@ -1,10 +1,10 @@
+-#ifndef BVH_V2_TOP_DOWN_SAH_BUILDER_H
+-#define BVH_V2_TOP_DOWN_SAH_BUILDER_H
++#ifndef HEPCAD_BVH_V2_TOP_DOWN_SAH_BUILDER_H
++#define HEPCAD_BVH_V2_TOP_DOWN_SAH_BUILDER_H
+ 
+-#include "bvh/v2/bvh.h"
+-#include "bvh/v2/vec.h"
+-#include "bvh/v2/bbox.h"
+-#include "bvh/v2/split_heuristic.h"
++#include "hepcad/third_party/bvh/v2/bvh.h"
++#include "hepcad/third_party/bvh/v2/vec.h"
++#include "hepcad/third_party/bvh/v2/bbox.h"
++#include "hepcad/third_party/bvh/v2/split_heuristic.h"
+ 
+ #include <stack>
+ #include <span>
+@@ -13,7 +13,7 @@
+ #include <numeric>
+ #include <cassert>
+ 
+-namespace bvh::v2 {
++namespace bvh::v2 { inline namespace hepcad {
+ 
+ /// Base class for all SAH-based, top-down builders.
+ template <typename Node>
+@@ -140,6 +140,6 @@
+     }
+ };
+ 
+-} // namespace bvh::v2
++} } // namespace bvh::v2::hepcad
+ 
+ #endif
+diff -ru upstream/v2/utils.h hepcad/v2/utils.h
+--- upstream/v2/utils.h	2026-10-16 12:15:04.000000000 +0200
++++ hepcad/v2/utils.h	2026-10-16 12:15:04.000000000 +0200
+@@ -1,7 +1,7 @@
+-#ifndef BVH_V2_UTILS_H
+-#define BVH_V2_UTILS_H
++#ifndef HEPCAD_BVH_V2_UTILS_H
++#define HEPCAD_BVH_V2_UTILS_H
+ 
+-#include "bvh/v2/platform.h"
++#include "hepcad/third_party/bvh/v2/platform.h"
+ 
+ #include <limits>
+ #include <climits>
+@@ -10,7 +10,7 @@
+ #include <cmath>
+ #include <atomic>
+ 
+-namespace bvh::v2 {
++namespace bvh::v2 { inline namespace hepcad {
+ 
+ /// Helper type that gives an unsigned integer type with the given number of bits.
+ template <size_t Bits>
+@@ -128,6 +128,6 @@
+     return prev_value;
+ }
+ 
+-} // namespace bvh::v2
++} } // namespace bvh::v2::hepcad
+ 
+ #endif
+diff -ru upstream/v2/vec.h hepcad/v2/vec.h
+--- upstream/v2/vec.h	2026-10-16 12:15:04.000000000 +0200
++++ hepcad/v2/vec.h	2026-10-16 12:15:04.000000000 +0200
+@@ -1,14 +1,14 @@
+-#ifndef BVH_V2_VEC_H
+-#define BVH_V2_VEC_H
++#ifndef HEPCAD_BVH_V2_VEC_H
++#define HEPCAD_BVH_V2_VEC_H
+ 
+-#include "bvh/v2/utils.h"
++#include "hepcad/third_party/bvh/v2/utils.h"
+ 
+ #include <cstddef>
+ #include <numeric>
+ #include <cmath>
+ #include <algorithm>
+ 
+-namespace bvh::v2 {
++namespace bvh::v2 { inline namespace hepcad {
+ 
+ template <typename T, size_t N>
+ struct Vec {
+@@ -127,6 +127,6 @@
+     return v * (static_cast<T>(1.) / length(v));
+ }
+ 
+-} // namespace bvh::v2
++} } // namespace bvh::v2::hepcad
+ 
+ #endif

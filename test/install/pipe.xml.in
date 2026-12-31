@@ -1,0 +1,20 @@
+<lccdd>
+  <info name="downstream_pipe" title="The converted pipe through HEPCAD_Import" author="HEPCad" url="none" status="test" version="1"/>
+  <includes>
+    <gdmlFile ref="@DD4HEP_INSTALL@/DDDetectors/compact/elements.xml"/>
+    <gdmlFile ref="@DD4HEP_INSTALL@/DDDetectors/compact/materials.xml"/>
+  </includes>
+  <define>
+    <constant name="world_side" value="2*m"/>
+    <constant name="world_x" value="world_side"/>
+    <constant name="world_y" value="world_side"/>
+    <constant name="world_z" value="world_side"/>
+  </define>
+  <detectors>
+    <detector id="1" name="Pipe" type="HEPCAD_Import">
+      <scene file="@PIPE@/scene.json" unmapped="manifest"/>
+      <material cad="Default" name="Air"/>
+      <material cad="G4_Galactic" name="Vacuum"/>
+    </detector>
+  </detectors>
+</lccdd>

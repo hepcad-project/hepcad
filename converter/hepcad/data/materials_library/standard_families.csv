@@ -1,0 +1,31 @@
+# Copyright (C) CERN
+# SPDX-License-Identifier: Apache-2.0
+# The names of a material family without an alloy, which standard_aliases.csv leaves unmapped. A part with such a
+# name still stops; the error lists the candidates of its family, entries of standard.gdml and G4_* names, and
+# nothing is chosen. Names match as the aliases do, with case and separators folded; the candidates are separated by
+# spaces.
+name,candidates
+Aluminum,AA6061 AA6082 AA7075 AA5083 G4_Al
+Aluminium,AA6061 AA6082 AA7075 AA5083 G4_Al
+Aluminum Alloy,AA6061 AA6082 AA7075 AA5083
+Aluminium Alloy,AA6061 AA6082 AA7075 AA5083
+Steel,S235JR AISI304 AISI304L AISI316L AISI440C G4_Fe G4_STAINLESS-STEEL
+"Steel, Mild",S235JR G4_Fe
+Mild Steel,S235JR G4_Fe
+Carbon Steel,S235JR G4_Fe
+Structural Steel,S235JR G4_Fe
+Plain Carbon Steel,S235JR G4_Fe
+Stainless Steel,AISI304 AISI304L AISI316L AISI440C G4_STAINLESS-STEEL
+Stainless,AISI304 AISI304L AISI316L AISI440C G4_STAINLESS-STEEL
+"Steel, Stainless",AISI304 AISI304L AISI316L AISI440C G4_STAINLESS-STEEL
+Inox,AISI304 AISI304L AISI316L AISI440C G4_STAINLESS-STEEL
+Cast Stainless Steel,AISI304 AISI316L G4_STAINLESS-STEEL
+Copper,Cu_OFE CuCrZr G4_Cu
+"Copper, Cast",Cu_OFE CuCrZr G4_Cu
+Copper Alloy,CuCrZr Brass_CW614N G4_BRASS G4_BRONZE
+Brass,Brass_CW614N G4_BRASS
+Bronze,G4_BRONZE
+Titanium,Ti_Grade2 Ti6Al4V G4_Ti
+Titanium Alloy,Ti6Al4V
+Tungsten Alloy,WHA_95W
+Tungsten Heavy Alloy,WHA_95W

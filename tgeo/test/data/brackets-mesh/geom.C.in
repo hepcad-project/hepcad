@@ -1,0 +1,238 @@
+#include <TGeoManager.h>
+#include <TFile.h>
+#include <fstream>
+#include <functional>
+#include <stdexcept>
+#include <string>
+
+static void LoadFacets(const std::string& file, TGeoTessellated* solid, bool check=false)
+{
+  std::ifstream in(file, std::ios::binary);
+  if (!in) throw std::runtime_error("Cannot open facet file: " + file);
+
+  uint32_t nTri = 0;
+  in.read(reinterpret_cast<char*>(&nTri), sizeof(nTri));
+  if (!in) throw std::runtime_error("Bad facet header in: " + file);
+
+  for (uint32_t i=0;i<nTri;i++) {
+    float v[9];
+    in.read(reinterpret_cast<char*>(v), sizeof(v));
+    if (!in) throw std::runtime_error("Unexpected EOF in: " + file);
+
+    solid->AddFacet(TGeoTessellated::Vertex_t(v[0],v[1],v[2]),
+                    TGeoTessellated::Vertex_t(v[3],v[4],v[5]),
+                    TGeoTessellated::Vertex_t(v[6],v[7],v[8]));
+  }
+  solid->CloseShape(check, true);
+}
+
+// --- navigable HEPCad solids, from the library at $HEPCAD_ROOT ---
+R__ADD_INCLUDE_PATH($HEPCAD_ROOT/include)
+R__LOAD_LIBRARY(libHEPCadTGeo)
+#include "hepcad/tgeo/HEPCadTessellated.h"
+#include "hepcad/tgeo/SurfaceSolidIO.h"
+
+static void LoadFacetsTessellated(const std::string& file, hepcad::HEPCadTessellated* solid, bool check=false)
+{
+  if (!hepcad::LoadFacetSolid(file, *solid)) {
+    throw std::runtime_error("Cannot load facet sidecar: " + file);
+  }
+  solid->CloseShape(check, true, false);
+}
+
+TGeoVolume* build(bool check=true) {
+  if (!gGeoManager) { throw std::runtime_error("gGeoManager is null. Call build_and_export(), or create a TGeoManager yourself before calling build() directly: new TGeoManager(\"geom\",\"geom\");"); }
+  // Default material/medium (placeholder; can be replaced later)
+  TGeoMaterial *mat_Default = new TGeoMaterial("Default", 0., 0., 0.);
+  TGeoMedium   *med_Default = new TGeoMedium("Default", 1, mat_Default);
+
+  hepcad::HEPCadTessellated *solid__0_1_1_2 = new hepcad::HEPCadTessellated("baseplate", 1092);
+  LoadFacetsTessellated("@FOLDER@/facets_baseplate_0_1_1_2.bin", solid__0_1_1_2, check);
+  TGeoVolume *vol__0_1_1_2 = new TGeoVolume("baseplate", solid__0_1_1_2, med_Default);
+  hepcad::HEPCadTessellated *solid__0_1_1_4 = new hepcad::HEPCadTessellated("angle", 516);
+  LoadFacetsTessellated("@FOLDER@/facets_angle_0_1_1_4.bin", solid__0_1_1_4, check);
+  TGeoVolume *vol__0_1_1_4 = new TGeoVolume("angle", solid__0_1_1_4, med_Default);
+  hepcad::HEPCadTessellated *solid__0_1_1_6 = new hepcad::HEPCadTessellated("screw", 308);
+  LoadFacetsTessellated("@FOLDER@/facets_screw_0_1_1_6.bin", solid__0_1_1_6, check);
+  TGeoVolume *vol__0_1_1_6 = new TGeoVolume("screw", solid__0_1_1_6, med_Default);
+  hepcad::HEPCadTessellated *solid__0_1_1_7 = new hepcad::HEPCadTessellated("hex-nut", 128);
+  LoadFacetsTessellated("@FOLDER@/facets_hex_nut_0_1_1_7.bin", solid__0_1_1_7, check);
+  TGeoVolume *vol__0_1_1_7 = new TGeoVolume("hex-nut", solid__0_1_1_7, med_Default);
+  hepcad::HEPCadTessellated *solid__0_1_1_9 = new hepcad::HEPCadTessellated("shaft", 828);
+  LoadFacetsTessellated("@FOLDER@/facets_shaft_0_1_1_9.bin", solid__0_1_1_9, check);
+  TGeoVolume *vol__0_1_1_9 = new TGeoVolume("shaft", solid__0_1_1_9, med_Default);
+  TGeoVolumeAssembly *asm__0_1_1_1 = new TGeoVolumeAssembly("brackets");
+  TGeoVolumeAssembly *asm__0_1_1_3 = new TGeoVolumeAssembly("angle-unit");
+  TGeoVolumeAssembly *asm__0_1_1_5 = new TGeoVolumeAssembly("screw-and-nut");
+  TGeoVolumeAssembly *asm__0_1_1_8 = new TGeoVolumeAssembly("shaft-unit");
+
+  Double_t tr__0_1_1_1__0_1_1_2_1_m[9] = {
+    1.0, 0.0, 0.0,
+    0.0, 1.0, 0.0,
+    0.0, 0.0, 1.0
+  };
+  TGeoRotation *tr__0_1_1_1__0_1_1_2_1_rot = new TGeoRotation();
+  tr__0_1_1_1__0_1_1_2_1_rot->SetMatrix(tr__0_1_1_1__0_1_1_2_1_m);
+  TGeoCombiTrans *tr__0_1_1_1__0_1_1_2_1 = new TGeoCombiTrans(0.0, 0.0, 0.0, tr__0_1_1_1__0_1_1_2_1_rot);
+  asm__0_1_1_1->AddNode(vol__0_1_1_2, 1, tr__0_1_1_1__0_1_1_2_1);
+
+
+  Double_t tr__0_1_1_3__0_1_1_4_2_m[9] = {
+    1.0, 0.0, 0.0,
+    0.0, 1.0, 0.0,
+    0.0, 0.0, 1.0
+  };
+  TGeoRotation *tr__0_1_1_3__0_1_1_4_2_rot = new TGeoRotation();
+  tr__0_1_1_3__0_1_1_4_2_rot->SetMatrix(tr__0_1_1_3__0_1_1_4_2_m);
+  TGeoCombiTrans *tr__0_1_1_3__0_1_1_4_2 = new TGeoCombiTrans(0.0, 0.0, 0.0, tr__0_1_1_3__0_1_1_4_2_rot);
+  asm__0_1_1_3->AddNode(vol__0_1_1_4, 2, tr__0_1_1_3__0_1_1_4_2);
+
+
+  Double_t tr__0_1_1_5__0_1_1_6_3_m[9] = {
+    1.0, 0.0, 0.0,
+    0.0, 1.0, 0.0,
+    0.0, 0.0, 1.0
+  };
+  TGeoRotation *tr__0_1_1_5__0_1_1_6_3_rot = new TGeoRotation();
+  tr__0_1_1_5__0_1_1_6_3_rot->SetMatrix(tr__0_1_1_5__0_1_1_6_3_m);
+  TGeoCombiTrans *tr__0_1_1_5__0_1_1_6_3 = new TGeoCombiTrans(0.0, 0.0, 0.0, tr__0_1_1_5__0_1_1_6_3_rot);
+  asm__0_1_1_5->AddNode(vol__0_1_1_6, 3, tr__0_1_1_5__0_1_1_6_3);
+
+
+  Double_t tr__0_1_1_5__0_1_1_7_4_m[9] = {
+    1.0, 0.0, 0.0,
+    0.0, 1.0, 0.0,
+    0.0, 0.0, 1.0
+  };
+  TGeoRotation *tr__0_1_1_5__0_1_1_7_4_rot = new TGeoRotation();
+  tr__0_1_1_5__0_1_1_7_4_rot->SetMatrix(tr__0_1_1_5__0_1_1_7_4_m);
+  TGeoCombiTrans *tr__0_1_1_5__0_1_1_7_4 = new TGeoCombiTrans(0.0, 0.0, -2.6500000000000004, tr__0_1_1_5__0_1_1_7_4_rot);
+  asm__0_1_1_5->AddNode(vol__0_1_1_7, 4, tr__0_1_1_5__0_1_1_7_4);
+
+
+  Double_t tr__0_1_1_3__0_1_1_5_5_m[9] = {
+    1.0, 0.0, 0.0,
+    0.0, 1.0, 0.0,
+    0.0, 0.0, 1.0
+  };
+  TGeoRotation *tr__0_1_1_3__0_1_1_5_5_rot = new TGeoRotation();
+  tr__0_1_1_3__0_1_1_5_5_rot->SetMatrix(tr__0_1_1_3__0_1_1_5_5_m);
+  TGeoCombiTrans *tr__0_1_1_3__0_1_1_5_5 = new TGeoCombiTrans(3.5, 1.0, 0.8, tr__0_1_1_3__0_1_1_5_5_rot);
+  asm__0_1_1_3->AddNode(asm__0_1_1_5, 5, tr__0_1_1_3__0_1_1_5_5);
+
+
+  Double_t tr__0_1_1_3__0_1_1_5_6_m[9] = {
+    1.0, 0.0, 0.0,
+    0.0, 1.0, 0.0,
+    0.0, 0.0, 1.0
+  };
+  TGeoRotation *tr__0_1_1_3__0_1_1_5_6_rot = new TGeoRotation();
+  tr__0_1_1_3__0_1_1_5_6_rot->SetMatrix(tr__0_1_1_3__0_1_1_5_6_m);
+  TGeoCombiTrans *tr__0_1_1_3__0_1_1_5_6 = new TGeoCombiTrans(3.5, 3.0, 0.8, tr__0_1_1_3__0_1_1_5_6_rot);
+  asm__0_1_1_3->AddNode(asm__0_1_1_5, 6, tr__0_1_1_3__0_1_1_5_6);
+
+
+  Double_t tr__0_1_1_3__0_1_1_5_7_m[9] = {
+    1.0, 0.0, 0.0,
+    0.0, 1.0, 0.0,
+    0.0, 0.0, 1.0
+  };
+  TGeoRotation *tr__0_1_1_3__0_1_1_5_7_rot = new TGeoRotation();
+  tr__0_1_1_3__0_1_1_5_7_rot->SetMatrix(tr__0_1_1_3__0_1_1_5_7_m);
+  TGeoCombiTrans *tr__0_1_1_3__0_1_1_5_7 = new TGeoCombiTrans(5.2, 2.0, 0.8, tr__0_1_1_3__0_1_1_5_7_rot);
+  asm__0_1_1_3->AddNode(asm__0_1_1_5, 7, tr__0_1_1_3__0_1_1_5_7);
+
+
+  Double_t tr__0_1_1_1__0_1_1_3_8_m[9] = {
+    1.0, 0.0, 0.0,
+    0.0, 1.0, 0.0,
+    0.0, 0.0, 1.0
+  };
+  TGeoRotation *tr__0_1_1_1__0_1_1_3_8_rot = new TGeoRotation();
+  tr__0_1_1_1__0_1_1_3_8_rot->SetMatrix(tr__0_1_1_1__0_1_1_3_8_m);
+  TGeoCombiTrans *tr__0_1_1_1__0_1_1_3_8 = new TGeoCombiTrans(3.0, 5.0, 1.2000000000000002, tr__0_1_1_1__0_1_1_3_8_rot);
+  asm__0_1_1_1->AddNode(asm__0_1_1_3, 8, tr__0_1_1_1__0_1_1_3_8);
+
+
+  Double_t tr__0_1_1_1__0_1_1_3_9_m[9] = {
+    -1.0, -1.224646799147e-16, 0.0,
+    1.224646799147e-16, -1.0, 0.0,
+    0.0, 0.0, 1.0
+  };
+  TGeoRotation *tr__0_1_1_1__0_1_1_3_9_rot = new TGeoRotation();
+  tr__0_1_1_1__0_1_1_3_9_rot->SetMatrix(tr__0_1_1_1__0_1_1_3_9_m);
+  TGeoCombiTrans *tr__0_1_1_1__0_1_1_3_9 = new TGeoCombiTrans(17.0, 9.0, 1.2000000000000002, tr__0_1_1_1__0_1_1_3_9_rot);
+  asm__0_1_1_1->AddNode(asm__0_1_1_3, 9, tr__0_1_1_1__0_1_1_3_9);
+
+
+  Double_t tr__0_1_1_1__0_1_1_3_10_m[9] = {
+    0.6636533051296174, -0.43813126603411684, 0.6063046134690688,
+    0.6063046134692613, 0.789783315705942, -0.09293562244058048,
+    -0.43813126603385055, 0.4292823173109631, 0.7897833157060896
+  };
+  TGeoRotation *tr__0_1_1_1__0_1_1_3_10_rot = new TGeoRotation();
+  tr__0_1_1_1__0_1_1_3_10_rot->SetMatrix(tr__0_1_1_1__0_1_1_3_10_m);
+  TGeoCombiTrans *tr__0_1_1_1__0_1_1_3_10 = new TGeoCombiTrans(10.0, 7.0, 23.200000000000003, tr__0_1_1_1__0_1_1_3_10_rot);
+  asm__0_1_1_1->AddNode(asm__0_1_1_3, 10, tr__0_1_1_1__0_1_1_3_10);
+
+
+  Double_t tr__0_1_1_8__0_1_1_9_11_m[9] = {
+    1.0, 0.0, 0.0,
+    0.0, 1.0, 0.0,
+    0.0, 0.0, 1.0
+  };
+  TGeoRotation *tr__0_1_1_8__0_1_1_9_11_rot = new TGeoRotation();
+  tr__0_1_1_8__0_1_1_9_11_rot->SetMatrix(tr__0_1_1_8__0_1_1_9_11_m);
+  TGeoCombiTrans *tr__0_1_1_8__0_1_1_9_11 = new TGeoCombiTrans(0.0, 0.0, 0.0, tr__0_1_1_8__0_1_1_9_11_rot);
+  asm__0_1_1_8->AddNode(vol__0_1_1_9, 11, tr__0_1_1_8__0_1_1_9_11);
+
+
+  Double_t tr__0_1_1_8__0_1_1_7_12_m[9] = {
+    0.0, 0.0, 1.0,
+    0.0, 1.0, 0.0,
+    -1.0, 0.0, 0.0
+  };
+  TGeoRotation *tr__0_1_1_8__0_1_1_7_12_rot = new TGeoRotation();
+  tr__0_1_1_8__0_1_1_7_12_rot->SetMatrix(tr__0_1_1_8__0_1_1_7_12_m);
+  TGeoCombiTrans *tr__0_1_1_8__0_1_1_7_12 = new TGeoCombiTrans(0.35000000000000003, 0.0, 0.0, tr__0_1_1_8__0_1_1_7_12_rot);
+  asm__0_1_1_8->AddNode(vol__0_1_1_7, 12, tr__0_1_1_8__0_1_1_7_12);
+
+
+  Double_t tr__0_1_1_8__0_1_1_7_13_m[9] = {
+    0.0, 0.0, 1.0,
+    0.0, 1.0, 0.0,
+    -1.0, 0.0, 0.0
+  };
+  TGeoRotation *tr__0_1_1_8__0_1_1_7_13_rot = new TGeoRotation();
+  tr__0_1_1_8__0_1_1_7_13_rot->SetMatrix(tr__0_1_1_8__0_1_1_7_13_m);
+  TGeoCombiTrans *tr__0_1_1_8__0_1_1_7_13 = new TGeoCombiTrans(15.0, 0.0, 0.0, tr__0_1_1_8__0_1_1_7_13_rot);
+  asm__0_1_1_8->AddNode(vol__0_1_1_7, 13, tr__0_1_1_8__0_1_1_7_13);
+
+
+  Double_t tr__0_1_1_1__0_1_1_8_14_m[9] = {
+    1.0, 0.0, 0.0,
+    0.0, 1.0, 0.0,
+    0.0, 0.0, 1.0
+  };
+  TGeoRotation *tr__0_1_1_1__0_1_1_8_14_rot = new TGeoRotation();
+  tr__0_1_1_1__0_1_1_8_14_rot->SetMatrix(tr__0_1_1_1__0_1_1_8_14_m);
+  TGeoCombiTrans *tr__0_1_1_1__0_1_1_8_14 = new TGeoCombiTrans(2.0, 7.0, 5.2, tr__0_1_1_1__0_1_1_8_14_rot);
+  asm__0_1_1_1->AddNode(asm__0_1_1_8, 14, tr__0_1_1_1__0_1_1_8_14);
+
+  return asm__0_1_1_1;
+}
+void build_and_export(const char* out_root = "geom.root", bool check=true,
+                      bool checkOverlaps=false) {
+  if (!gGeoManager) { new TGeoManager("geom","geom"); }
+  TGeoVolume* top = build(check);
+  gGeoManager->SetTopVolume(top);
+  gGeoManager->CloseGeometry();
+  if (checkOverlaps) { gGeoManager->CheckOverlaps(); }
+  gGeoManager->Export(out_root);
+}
+std::function<TGeoVolume*()> get_builder_hook_checked() {
+  return []() { return build(true); };
+}
+std::function<TGeoVolume*()> get_builder_hook_unchecked() {
+  return []() { return build(false); };
+}

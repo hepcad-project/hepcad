@@ -1,0 +1,14 @@
+// Copyright (C) CERN
+// SPDX-License-Identifier: Apache-2.0
+
+// The version of HEPCad, from converter/hepcad/VERSION of its source tree.
+
+#ifndef HEPCAD_VERSION_H
+#define HEPCAD_VERSION_H
+
+#define HEPCAD_VERSION "@PROJECT_VERSION@"
+#define HEPCAD_VERSION_MAJOR @PROJECT_VERSION_MAJOR@
+#define HEPCAD_VERSION_MINOR @PROJECT_VERSION_MINOR@
+#define HEPCAD_VERSION_PATCH @PROJECT_VERSION_PATCH@
+
+#endif

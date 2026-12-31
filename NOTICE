@@ -1,0 +1,22 @@
+HEPCad
+Copyright (C) CERN
+
+This library is licensed under the Apache License, Version 2.0 (LICENSE).
+
+It includes the following code and data of other projects.
+
+bvh v2, in core/include/hepcad/third_party/bvh/
+  A header-only BVH library by Arsène Pérard-Gayot, https://github.com/madmann91/bvh
+  Copyright 2022 Arsène Pérard-Gayot, MIT licence (core/third_party/bvh/LICENSE).
+  Upstream commit ad9f7ee3fa54014cef8e789a8d45a3c2e7a117d0 (2026-10-16); core/third_party/bvh/README.md lists
+  our changes to it.
+
+The Geant4 NIST material table, in converter/hepcad/data/g4_nist_database/G4_NIST_DB.json
+  Exported from Geant4's G4NistManager by converter/hepcad/data/g4_nist_database/nist_export_all.cxx.
+  Geant4 Software License, https://geant4.web.cern.ch/license
+
+Construct() and ConstructSDandField() in gaudi/src/SimG4HEPCADDetector.cpp
+  Follow det::GeoConstruction of k4SimGeant4 (Key4hep), https://github.com/key4hep/k4SimGeant4
+
+When it is built with HEPCAD_EMBREE_SOURCE=bundled, the build downloads Embree 4.4.0
+(https://github.com/RenderKit/embree, Apache License 2.0) and installs its library beside this one.

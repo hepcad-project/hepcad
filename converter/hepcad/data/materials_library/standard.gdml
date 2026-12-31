@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright (C) CERN
+     SPDX-License-Identifier: Apache-2.0
+
+     The standard materials library of hepcad-convert, chosen with its option materials-library standard.
+     Each material is the nominal composition of the standard it names: the midpoint of each range the standard
+     gives, with elements that have only a maximum left out and the base element taking the balance. Mass
+     fractions are rounded to six digits. The densities are nominal values from the source named for each.
+     These are documented approximations: a part made of a specific heat or batch may differ. A definition of
+     your own, given with the option materials-defs, overrides an entry; the report names the entry each part got.
+     The aliases of the CAD spellings are in standard_aliases.csv, the validation references and their
+     tolerances in standard_reference.csv; make_standard.py writes this file and that one from its recipes.
+     Element A values are Geant4 NIST values. Geant4 and ROOT load the file as it is, with a world box;
+     ROOT's own GDML reader then computes X0 by its own formula, up to 2.3 % below these values, whereas
+     the converter writes them into geom.C. -->
+<gdml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="http://service-spi.web.cern.ch/service-spi/app/releases/GDML/schema/gdml.xsd">
+  <materials>
+    <element name="H" formula="H" Z="1"><atom unit="g/mole" value="1.00794"/></element>
+    <element name="Be" formula="Be" Z="4"><atom unit="g/mole" value="9.01218"/></element>
+    <element name="B" formula="B" Z="5"><atom unit="g/mole" value="10.811"/></element>
+    <element name="C" formula="C" Z="6"><atom unit="g/mole" value="12.0107"/></element>
+    <element name="N" formula="N" Z="7"><atom unit="g/mole" value="14.0068"/></element>
+    <element name="O" formula="O" Z="8"><atom unit="g/mole" value="15.9994"/></element>
+    <element name="F" formula="F" Z="9"><atom unit="g/mole" value="18.9984"/></element>
+    <element name="Mg" formula="Mg" Z="12"><atom unit="g/mole" value="24.305"/></element>
+    <element name="Al" formula="Al" Z="13"><atom unit="g/mole" value="26.9815"/></element>
+    <element name="Si" formula="Si" Z="14"><atom unit="g/mole" value="28.0854"/></element>
+    <element name="Ar" formula="Ar" Z="18"><atom unit="g/mole" value="39.9477"/></element>
+    <element name="Ca" formula="Ca" Z="20"><atom unit="g/mole" value="40.078"/></element>
+    <element name="Ti" formula="Ti" Z="22"><atom unit="g/mole" value="47.8667"/></element>
+    <element name="V" formula="V" Z="23"><atom unit="g/mole" value="50.9415"/></element>
+    <element name="Cr" formula="Cr" Z="24"><atom unit="g/mole" value="51.9961"/></element>
+    <element name="Mn" formula="Mn" Z="25"><atom unit="g/mole" value="54.938"/></element>
+    <element name="Fe" formula="Fe" Z="26"><atom unit="g/mole" value="55.8451"/></element>
+    <element name="Ni" formula="Ni" Z="28"><atom unit="g/mole" value="58.6933"/></element>
+    <element name="Cu" formula="Cu" Z="29"><atom unit="g/mole" value="63.5456"/></element>
+    <element name="Zn" formula="Zn" Z="30"><atom unit="g/mole" value="65.3955"/></element>
+    <element name="Br" formula="Br" Z="35"><atom unit="g/mole" value="79.9035"/></element>
+    <element name="Zr" formula="Zr" Z="40"><atom unit="g/mole" value="91.2236"/></element>
+    <element name="Nb" formula="Nb" Z="41"><atom unit="g/mole" value="92.9064"/></element>
+    <element name="Mo" formula="Mo" Z="42"><atom unit="g/mole" value="95.9313"/></element>
+    <element name="W" formula="W" Z="74"><atom unit="g/mole" value="183.842"/></element>
+    <element name="Pb" formula="Pb" Z="82"><atom unit="g/mole" value="207.217"/></element>
+
+    <!-- AA6061: ASTM B209, UNS A96061. Aluminum Association, International Alloy Designations (Teal Sheets): Si 0.40-0.8, Cu 0.15-0.40, Mg 0.8-1.2, Cr 0.04-0.35 -->
+    <material name="AA6061" state="solid">
+      <D unit="g/cm3" value="2.7"/>
+      <fraction n="0.9793" ref="Al"/>
+      <fraction n="0.01" ref="Mg"/>
+      <fraction n="0.006" ref="Si"/>
+      <fraction n="0.00275" ref="Cu"/>
+      <fraction n="0.00195" ref="Cr"/>
+    </material>
+
+    <!-- AA6082: EN 573-3, EN AW-6082. EN 573-3: Si 0.7-1.3, Mn 0.40-1.0, Mg 0.6-1.2 -->
+    <material name="AA6082" state="solid">
+      <D unit="g/cm3" value="2.7"/>
+      <fraction n="0.974" ref="Al"/>
+      <fraction n="0.01" ref="Si"/>
+      <fraction n="0.009" ref="Mg"/>
+      <fraction n="0.007" ref="Mn"/>
+    </material>
+
+    <!-- AA7075: ASTM B209, UNS A97075. Aluminum Association Teal Sheets: Zn 5.1-6.1, Mg 2.1-2.9, Cu 1.2-2.0, Cr 0.18-0.28 -->
+    <material name="AA7075" state="solid">
+      <D unit="g/cm3" value="2.81"/>
+      <fraction n="0.9007" ref="Al"/>
+      <fraction n="0.056" ref="Zn"/>
+      <fraction n="0.025" ref="Mg"/>
+      <fraction n="0.016" ref="Cu"/>
+      <fraction n="0.0023" ref="Cr"/>
+    </material>
+
+    <!-- AA5083: ASTM B209, UNS A95083. Aluminum Association Teal Sheets: Mg 4.0-4.9, Mn 0.40-1.0, Cr 0.05-0.25 -->
+    <material name="AA5083" state="solid">
+      <D unit="g/cm3" value="2.66"/>
+      <fraction n="0.947" ref="Al"/>
+      <fraction n="0.0445" ref="Mg"/>
+      <fraction n="0.007" ref="Mn"/>
+      <fraction n="0.0015" ref="Cr"/>
+    </material>
+
+    <!-- AlBeMet162: Materion AlBeMet AM162. Materion AlBeMet AM162 datasheet: 62 % Be and 38 % Al by mass, 2.071 g/cm3 -->
+    <material name="AlBeMet162" state="solid">
+      <D unit="g/cm3" value="2.071"/>
+      <fraction n="0.62" ref="Be"/>
+      <fraction n="0.38" ref="Al"/>
+    </material>
+
+    <!-- AISI304: ASTM A240, UNS S30400 (EN 1.4301). ASTM A240: Cr 17.5-19.5, Ni 8.0-10.5; density 8.00 from ASM Handbook vol. 1 -->
+    <material name="AISI304" state="solid">
+      <D unit="g/cm3" value="8"/>
+      <fraction n="0.7225" ref="Fe"/>
+      <fraction n="0.185" ref="Cr"/>
+      <fraction n="0.0925" ref="Ni"/>
+    </material>
+
+    <!-- AISI304L: ASTM A240, UNS S30403 (EN 1.4307, 1.4306). ASTM A240: Cr 17.5-19.5, Ni 8.0-12.0; density 8.00 from ASM Handbook vol. 1 -->
+    <material name="AISI304L" state="solid">
+      <D unit="g/cm3" value="8"/>
+      <fraction n="0.715" ref="Fe"/>
+      <fraction n="0.185" ref="Cr"/>
+      <fraction n="0.1" ref="Ni"/>
+    </material>
+
+    <!-- AISI316L: ASTM A240, UNS S31603 (EN 1.4404). ASTM A240: Cr 16.0-18.0, Ni 10.0-14.0, Mo 2.00-3.00; density 8.00 from ASM Handbook vol. 1 -->
+    <material name="AISI316L" state="solid">
+      <D unit="g/cm3" value="8"/>
+      <fraction n="0.685" ref="Fe"/>
+      <fraction n="0.17" ref="Cr"/>
+      <fraction n="0.12" ref="Ni"/>
+      <fraction n="0.025" ref="Mo"/>
+    </material>
+
+    <!-- AISI440C: ASTM A276, UNS S44004 (EN 1.4125). ASTM A276: C 0.95-1.20, Cr 16.0-18.0; density 7.75 (0.280 lb/in3) as in common datasheets such as AK Steel's -->
+    <material name="AISI440C" state="solid">
+      <D unit="g/cm3" value="7.75"/>
+      <fraction n="0.81925" ref="Fe"/>
+      <fraction n="0.17" ref="Cr"/>
+      <fraction n="0.01075" ref="C"/>
+    </material>
+
+    <!-- S235JR: EN 10025-2. EN 10025-2 states only maxima (C 0.17, Mn 1.40, ...), so the nominal composition is iron; density 7.85 from EN 10025-1 -->
+    <material name="S235JR" state="solid">
+      <D unit="g/cm3" value="7.85"/>
+      <fraction n="1" ref="Fe"/>
+    </material>
+
+    <!-- Cu_OFE: ASTM B170 grade 1, UNS C10100 (EN CW009A). ASTM B170: Cu 99.99 min; density 8.94 from the Copper Development Association -->
+    <material name="Cu_OFE" state="solid">
+      <D unit="g/cm3" value="8.94"/>
+      <fraction n="1" ref="Cu"/>
+    </material>
+
+    <!-- CuCrZr: EN 12163 CW106C, UNS C18150. EN 12163: Cr 0.5-1.2, Zr 0.03-0.3; density 8.89 from the Copper Development Association (C18150) -->
+    <material name="CuCrZr" state="solid">
+      <D unit="g/cm3" value="8.89"/>
+      <fraction n="0.98985" ref="Cu"/>
+      <fraction n="0.0085" ref="Cr"/>
+      <fraction n="0.00165" ref="Zr"/>
+    </material>
+
+    <!-- Brass_CW614N: EN 12164 CW614N (CuZn39Pb3). EN 12164: Cu 57.0-59.0, Pb 2.5-3.5, Zn balance; density 8.47 from the Deutsches Kupferinstitut datasheet -->
+    <material name="Brass_CW614N" state="solid">
+      <D unit="g/cm3" value="8.47"/>
+      <fraction n="0.58" ref="Cu"/>
+      <fraction n="0.39" ref="Zn"/>
+      <fraction n="0.03" ref="Pb"/>
+    </material>
+
+    <!-- Ti6Al4V: ASTM B265 grade 5, UNS R56400. ASTM B265: Al 5.5-6.75, V 3.5-4.5; density 4.43 from ASM Handbook vol. 2 -->
+    <material name="Ti6Al4V" state="solid">
+      <D unit="g/cm3" value="4.43"/>
+      <fraction n="0.89875" ref="Ti"/>
+      <fraction n="0.06125" ref="Al"/>
+      <fraction n="0.04" ref="V"/>
+    </material>
+
+    <!-- Ti_Grade2: ASTM B265 grade 2, UNS R50400. ASTM B265 states only maxima for grade 2, so the nominal composition is titanium; density 4.51 from ASM Handbook vol. 2 -->
+    <material name="Ti_Grade2" state="solid">
+      <D unit="g/cm3" value="4.51"/>
+      <fraction n="1" ref="Ti"/>
+    </material>
+
+    <!-- W_pure: ASTM B760. ASTM B760: W 99.95 min; density 19.25 from ASTM B760's nominal value -->
+    <material name="W_pure" state="solid">
+      <D unit="g/cm3" value="19.25"/>
+      <fraction n="1" ref="W"/>
+    </material>
+
+    <!-- WHA_95W: ASTM B777 class 3. ASTM B777 class 3: W 95 nominal, density 17.9-18.1; the binder Ni:Fe 7:3 is the common choice, not fixed by the standard -->
+    <material name="WHA_95W" state="solid">
+      <D unit="g/cm3" value="18"/>
+      <fraction n="0.95" ref="W"/>
+      <fraction n="0.035" ref="Ni"/>
+      <fraction n="0.015" ref="Fe"/>
+    </material>
+
+    <!-- Be_S200F: Materion S-200F. Materion S-200F datasheet: Be 98.5 min, BeO 1.5 max; density 1.85 -->
+    <material name="Be_S200F" state="solid">
+      <D unit="g/cm3" value="1.85"/>
+      <fraction n="1" ref="Be"/>
+    </material>
+
+    <!-- Inconel718: ASTM B637, UNS N07718. ASTM B637: Ni 50.0-55.0, Cr 17.0-21.0, Nb 4.75-5.50, Mo 2.80-3.30, Ti 0.65-1.15, Al 0.20-0.80, Fe balance; density 8.19 from Special Metals -->
+    <material name="Inconel718" state="solid">
+      <D unit="g/cm3" value="8.19"/>
+      <fraction n="0.525" ref="Ni"/>
+      <fraction n="0.19" ref="Cr"/>
+      <fraction n="0.18925" ref="Fe"/>
+      <fraction n="0.05125" ref="Nb"/>
+      <fraction n="0.0305" ref="Mo"/>
+      <fraction n="0.009" ref="Ti"/>
+      <fraction n="0.005" ref="Al"/>
+    </material>
+
+    <!-- Invar36: ASTM F1684, UNS K93603. ASTM F1684: Ni 36 nominal; density 8.05 from ASM Handbook vol. 2 -->
+    <material name="Invar36" state="solid">
+      <D unit="g/cm3" value="8.05"/>
+      <fraction n="0.64" ref="Fe"/>
+      <fraction n="0.36" ref="Ni"/>
+    </material>
+
+    <!-- Kapton: DuPont Kapton HN, PMDA-ODA. C22H10N2O5 at 1.42 g/cm3, as in the DuPont datasheet; mean excitation energy 79.6 eV as Geant4's G4_KAPTON -->
+    <material name="Kapton" state="solid">
+      <MEE unit="eV" value="79.6"/>
+      <D unit="g/cm3" value="1.42"/>
+      <composite n="22" ref="C"/>
+      <composite n="10" ref="H"/>
+      <composite n="2" ref="N"/>
+      <composite n="5" ref="O"/>
+    </material>
+
+    <!-- PEEK: Victrex PEEK 450G. C19H12O3 at 1.30 g/cm3, as in the Victrex 450G datasheet -->
+    <material name="PEEK" state="solid">
+      <D unit="g/cm3" value="1.3"/>
+      <composite n="19" ref="C"/>
+      <composite n="12" ref="H"/>
+      <composite n="3" ref="O"/>
+    </material>
+
+    <!-- PTFE: ASTM D4894. C2F4 at 2.20 g/cm3, the upper end of ASTM D4894's range and Geant4's G4_TEFLON -->
+    <material name="PTFE" state="solid">
+      <MEE unit="eV" value="99.1"/>
+      <D unit="g/cm3" value="2.2"/>
+      <composite n="2" ref="C"/>
+      <composite n="4" ref="F"/>
+    </material>
+
+    <!-- Epoxy_DGEBA: bisphenol A diglycidyl ether resin. C21H24O4 at 1.20 g/cm3, an uncured DGEBA resin as the matrix of G10, FR4 and CFRP; the hardener is not included -->
+    <material name="Epoxy_DGEBA" state="solid">
+      <D unit="g/cm3" value="1.2"/>
+      <composite n="21" ref="C"/>
+      <composite n="24" ref="H"/>
+      <composite n="4" ref="O"/>
+    </material>
+
+    <!-- G10: NEMA LI 1 grade G-10. 60 % E-glass and 40 % Epoxy_DGEBA by mass; the E-glass is a typical one within the ranges of ASTM D578 (SiO2 55, CaO 22, Al2O3 14, B2O3 8, MgO 1); density 1.80 as PDG's G10 -->
+    <material name="G10" state="solid">
+      <D unit="g/cm3" value="1.8"/>
+      <fraction n="0.363625" ref="O"/>
+      <fraction n="0.296375" ref="C"/>
+      <fraction n="0.154253" ref="Si"/>
+      <fraction n="0.0943392" ref="Ca"/>
+      <fraction n="0.044457" ref="Al"/>
+      <fraction n="0.0284249" ref="H"/>
+      <fraction n="0.0149074" ref="B"/>
+      <fraction n="0.00361822" ref="Mg"/>
+    </material>
+
+    <!-- FR4: NEMA LI 1 grade FR-4. G10 with 7.5 % bromine by mass of the laminate, taken from the resin (PDG: FR4 has 7-8 % bromide): 60 % E-glass, 32.5 % Epoxy_DGEBA, 7.5 % Br; density 1.85 -->
+    <material name="FR4" state="solid">
+      <D unit="g/cm3" value="1.85"/>
+      <fraction n="0.349525" ref="O"/>
+      <fraction n="0.240805" ref="C"/>
+      <fraction n="0.154253" ref="Si"/>
+      <fraction n="0.0943392" ref="Ca"/>
+      <fraction n="0.075" ref="Br"/>
+      <fraction n="0.044457" ref="Al"/>
+      <fraction n="0.0230953" ref="H"/>
+      <fraction n="0.0149074" ref="B"/>
+      <fraction n="0.00361822" ref="Mg"/>
+    </material>
+
+    <!-- CFRP: carbon fibre and epoxy, 60 % fibre by volume. Typical aerospace laminate, not a standard: carbon fibre at 1.80 g/cm3 and Epoxy_DGEBA at 1.20, 60:40 by volume, so 69.2 % fibre by mass and 1.56 g/cm3 -->
+    <material name="CFRP" state="solid">
+      <D unit="g/cm3" value="1.56"/>
+      <fraction n="0.920289" ref="C"/>
+      <fraction n="0.057846" ref="O"/>
+      <fraction n="0.0218653" ref="H"/>
+    </material>
+
+    <!-- Air: dry air near sea level. The composition and density of Geant4's G4_AIR (NIST), with its mean excitation energy 85.7 eV -->
+    <material name="Air" state="gas">
+      <MEE unit="eV" value="85.7"/>
+      <D unit="g/cm3" value="0.00120479"/>
+      <fraction n="0.755268" ref="N"/>
+      <fraction n="0.231781" ref="O"/>
+      <fraction n="0.012827" ref="Ar"/>
+      <fraction n="0.000124" ref="C"/>
+    </material>
+
+    <!-- Water: liquid water. H2O at 1.0 g/cm3 with the mean excitation energy 78 eV, as Geant4's G4_WATER -->
+    <material name="Water" state="liquid">
+      <MEE unit="eV" value="78"/>
+      <D unit="g/cm3" value="1"/>
+      <composite n="2" ref="H"/>
+      <composite n="1" ref="O"/>
+    </material>
+  </materials>
+  <solids>
+    <box name="WorldBox" x="1" y="1" z="1" lunit="m"/>
+  </solids>
+  <structure>
+    <volume name="World"><materialref ref="Air"/><solidref ref="WorldBox"/></volume>
+  </structure>
+  <setup name="Default" version="1.0"><world ref="World"/></setup>
+</gdml>

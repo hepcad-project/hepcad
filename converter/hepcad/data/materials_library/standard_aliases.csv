@@ -1,0 +1,178 @@
+# Copyright (C) CERN
+# SPDX-License-Identifier: Apache-2.0
+# The CAD spellings that --materials-library standard maps to an entry of standard.gdml. They match, as the entries
+# do, ignoring case, spaces, hyphens and underscores, with no other fuzzy matching, so no alias is an entry's name up
+# to those. A name the user defines, or gives as also_known_as, wins over an alias here, and over the other spellings
+# of an alias up to those. Generic, G4_* names and names that do not say which alloy is meant (Steel, Aluminum,
+# Stainless Steel) are never mapped.
+alias,entry
+Aluminum 6061,AA6061
+Aluminium 6061,AA6061
+Aluminum 6061-T6,AA6061
+Aluminium 6061-T6,AA6061
+Aluminum 6061-T651,AA6061
+AL6061,AA6061
+AL6061-T6,AA6061
+6061,AA6061
+6061-T6,AA6061
+6061 Alloy,AA6061
+6061-T6 (SS),AA6061
+EN AW-6061,AA6061
+EN AW-AlMg1SiCu,AA6061
+AlMg1SiCu,AA6061
+3.3211,AA6061
+Aluminum 6082,AA6082
+Aluminium 6082,AA6082
+Aluminium 6082-T6,AA6082
+Aluminum 6082-T6,AA6082
+AL6082,AA6082
+AL6082-T6,AA6082
+6082,AA6082
+6082-T6,AA6082
+EN AW-6082,AA6082
+EN AW-AlSi1MgMn,AA6082
+AlSi1MgMn,AA6082
+3.2315,AA6082
+Aluminum 7075,AA7075
+Aluminium 7075,AA7075
+Aluminum 7075-T6,AA7075
+Aluminium 7075-T6,AA7075
+Aluminum 7075-T651,AA7075
+AL7075,AA7075
+AL7075-T6,AA7075
+7075,AA7075
+7075-T6,AA7075
+7075-T6 (SN),AA7075
+EN AW-7075,AA7075
+"EN AW-AlZn5,5MgCu",AA7075
+"AlZn5,5MgCu",AA7075
+3.4365,AA7075
+Aluminum 5083,AA5083
+Aluminium 5083,AA5083
+Aluminum 5083-H116,AA5083
+AL5083,AA5083
+5083,AA5083
+5083-H111,AA5083
+EN AW-5083,AA5083
+"EN AW-AlMg4,5Mn0,7",AA5083
+"AlMg4,5Mn0,7",AA5083
+3.3547,AA5083
+AlBeMet AM162,AlBeMet162
+AlBeMet,AlBeMet162
+"Stainless Steel, 304",AISI304
+Stainless Steel 304,AISI304
+SS304,AISI304
+304,AISI304
+304 Stainless Steel,AISI304
+Inox 304,AISI304
+UNS S30400,AISI304
+1.4301,AISI304
+X5CrNi18-10,AISI304
+EN 1.4301,AISI304
+"Stainless Steel, 304L",AISI304L
+Stainless Steel 304L,AISI304L
+SS304L,AISI304L
+304L,AISI304L
+UNS S30403,AISI304L
+1.4307,AISI304L
+1.4306,AISI304L
+X2CrNi18-9,AISI304L
+X2CrNi19-11,AISI304L
+EN 1.4307,AISI304L
+EN 1.4306,AISI304L
+St. Steel EN 1.4306 (304L),AISI304L
+"Stainless Steel, 316L",AISI316L
+Stainless Steel 316L,AISI316L
+SS316L,AISI316L
+316L,AISI316L
+UNS S31603,AISI316L
+1.4404,AISI316L
+X2CrNiMo17-12-2,AISI316L
+EN 1.4404,AISI316L
+316L Stainless Steel,AISI316L
+"Stainless Steel, 440C",AISI440C
+Stainless Steel 440C,AISI440C
+SS440C,AISI440C
+440C,AISI440C
+UNS S44004,AISI440C
+1.4125,AISI440C
+X105CrMo17,AISI440C
+EN 1.4125,AISI440C
+S235,S235JR
+S235JR+AR,S235JR
+1.0038,S235JR
+EN 1.0038,S235JR
+St37-2,S235JR
+Steel S235JR,S235JR
+Structural Steel S235,S235JR
+Copper OFE,Cu_OFE
+OFE Copper,Cu_OFE
+OFHC Copper,Cu_OFE
+Copper C10100,Cu_OFE
+C10100,Cu_OFE
+CW009A,Cu_OFE
+Cu-OFE CW009A,Cu_OFE
+CuCr1Zr,CuCrZr
+Copper CuCrZr,CuCrZr
+CW106C,CuCrZr
+C18150,CuCrZr
+2.1293,CuCrZr
+CuZn39Pb3,Brass_CW614N
+CW614N,Brass_CW614N
+Brass CuZn39Pb3,Brass_CW614N
+2.0401,Brass_CW614N
+Titanium Ti-6Al-4V,Ti6Al4V
+Ti6Al4V Grade 5,Ti6Al4V
+Ti-6Al-4V (Grade 5),Ti6Al4V
+Titanium Grade 5,Ti6Al4V
+Grade 5 Titanium,Ti6Al4V
+UNS R56400,Ti6Al4V
+3.7165,Ti6Al4V
+TiAl6V4,Ti6Al4V
+Titanium Grade 2,Ti_Grade2
+Grade 2 Titanium,Ti_Grade2
+CP Titanium Grade 2,Ti_Grade2
+UNS R50400,Ti_Grade2
+3.7035,Ti_Grade2
+Tungsten,W_pure
+Pure Tungsten,W_pure
+Tungsten (pure),W_pure
+W-Ni-Fe 95,WHA_95W
+95W-3.5Ni-1.5Fe,WHA_95W
+Densimet 18,WHA_95W
+Beryllium,Be_S200F
+Beryllium S-200F,Be_S200F
+S-200F,Be_S200F
+Alloy 718,Inconel718
+UNS N07718,Inconel718
+2.4668,Inconel718
+NiCr19Fe19Nb5Mo3,Inconel718
+Invar,Invar36
+Alloy 36,Invar36
+UNS K93603,Invar36
+1.3912,Invar36
+FeNi36,Invar36
+Kapton HN,Kapton
+Kapton(R),Kapton
+Polyetheretherketone,PEEK
+PEEK 450G,PEEK
+Victrex PEEK,PEEK
+PEEK (unfilled),PEEK
+Teflon,PTFE
+Teflon PTFE,PTFE
+Polytetrafluoroethylene,PTFE
+PTFE (Teflon),PTFE
+G10 Epoxy Glass,G10
+Epoxy Glass G10,G10
+NEMA G10,G10
+FR4 Epoxy Glass,FR4
+NEMA FR4,FR4
+PCB FR4,FR4
+Carbon fibre composite,CFRP
+Carbon Fiber Composite,CFRP
+Carbon fiber reinforced polymer,CFRP
+CFK,CFRP
+Dry air,Air
+H2O,Water
+"Water, liquid",Water
+Liquid water,Water

@@ -1,0 +1,3 @@
+<materials><element name="C" formula="C" Z="6"><atom value="12.0107"/></element><element name="H" formula="H" Z="1"><atom value="1.00794"/></element>
+<material name="M"><fraction n="0.9" ref="C"/><fraction n="0.1" ref="H"/></material>
+</materials>

@@ -1,0 +1,8 @@
+#!/bin/sh
+
+# Copyright (C) CERN
+# SPDX-License-Identifier: Apache-2.0
+
+# @COMMAND@ of HEPCad @PROJECT_VERSION@: python3 -m hepcad.@MODULE@ from the package installed beside this file.
+here=$(dirname "$(readlink -f "$0")")
+PYTHONPATH="$here/@RELATIVE_PYTHONDIR@${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m hepcad.@MODULE@ "$@"

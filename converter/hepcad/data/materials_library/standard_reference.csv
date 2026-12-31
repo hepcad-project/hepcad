@@ -1,0 +1,42 @@
+# Copyright (C) CERN
+# SPDX-License-Identifier: Apache-2.0
+# The validation references of standard.gdml, written by make_standard.py from its recipes, not from the GDML.
+# The converter tests and the Geant4 test geant4.MaterialsLibrary compare the density, X0 and lambda_I that the
+# converter, ROOT (from geom.C) and Geant4 (from standard.gdml) build for each entry with these values.
+# density_g_cm3: the nominal density of the entry's source; every build must give it within 1e-6.
+# reference nist:<name>: the entry is that Geant4 NIST material in composition, and x0_g_cm2 and lambda_g_cm2 are its
+#   values; tolerance 0.1 %.
+# reference pdg: x0_g_cm2 is the mixture rule 1/X0 = sum w_i/X0_i over the PDG element values of pdg_elements.csv,
+#   tolerance 0.2 %, since Geant4's element X0 agree with PDG's within 0.05 %. lambda_g_cm2 is the same rule over
+#   Geant4's own element lambda_I, tolerance 0.1 %: Geant4's interaction-length model differs from PDG's tables by
+#   element, from -33 % for H to +3.8 % for Pb, so a PDG lambda_I could only check the model, not the composition.
+entry,density_g_cm3,reference,x0_g_cm2,x0_tolerance_percent,lambda_g_cm2,lambda_tolerance_percent
+AA6061,2.7,pdg,23.92,0.2,105.059,0.1
+AA6082,2.7,pdg,23.8878,0.2,105.112,0.1
+AA7075,2.81,pdg,22.5146,0.2,106.884,0.1
+AA5083,2.66,pdg,23.9244,0.2,104.996,0.1
+AlBeMet162,2.071,pdg,39.4673,0.2,82.4254,0.1
+AISI304,8,pdg,13.9118,0.2,133.39,0.1
+AISI304L,8,pdg,13.9022,0.2,133.406,0.1
+AISI316L,8,pdg,13.7197,0.2,134.05,0.1
+AISI440C,7.75,pdg,14.1193,0.2,132.288,0.1
+S235JR,7.85,nist:G4_Fe,13.8385,0.1,133.782,0.1
+Cu_OFE,8.94,nist:G4_Cu,12.8628,0.1,139.668,0.1
+CuCrZr,8.89,pdg,12.8697,0.2,139.612,0.1
+Brass_CW614N,8.47,pdg,12.3173,0.2,141.577,0.1
+Ti6Al4V,4.43,pdg,16.4766,0.2,125.564,0.1
+Ti_Grade2,4.51,nist:G4_Ti,16.1633,0.1,127.081,0.1
+W_pure,19.25,nist:G4_W,6.76307,0.1,199.014,0.1
+WHA_95W,18,pdg,6.92633,0.2,194.44,0.1
+Be_S200F,1.85,nist:G4_Be,65.19,0.1,72.8358,0.1
+Inconel718,8.19,pdg,13.0142,0.2,135.852,0.1
+Invar36,8.05,pdg,13.3987,0.2,134.578,0.1
+Kapton,1.42,nist:G4_KAPTON,40.5762,0.1,79.26,0.1
+PEEK,1.3,pdg,41.5532,0.2,77.149,0.1
+PTFE,2.2,nist:G4_TEFLON,34.8447,0.1,89.8283,0.1
+Epoxy_DGEBA,1.2,pdg,41.7187,0.2,74.5936,0.1
+G10,1.8,pdg,30.1158,0.2,86.7897,0.1
+FR4,1.85,pdg,26.3332,0.2,90.7921,0.1
+CFRP,1.56,pdg,42.3932,0.2,78.3567,0.1
+Air,0.00120479,nist:G4_AIR,36.6161,0.1,85.5515,0.1
+Water,1,nist:G4_WATER,36.083,0.1,75.3748,0.1

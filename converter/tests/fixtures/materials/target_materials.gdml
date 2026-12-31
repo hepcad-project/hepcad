@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!-- Hand-written target of the converter's emitted materials.gdml: every element explicit, no G4_* references. -->
+<materials>
+  <element name="H"  formula="H"  Z="1"><atom unit="g/mole" value="1.00794"/></element>
+  <element name="C"  formula="C"  Z="6"><atom unit="g/mole" value="12.0107"/></element>
+  <element name="N"  formula="N"  Z="7"><atom unit="g/mole" value="14.0067"/></element>
+  <element name="O"  formula="O"  Z="8"><atom unit="g/mole" value="15.9994"/></element>
+  <element name="Si" formula="Si" Z="14"><atom unit="g/mole" value="28.08536146"/></element>
+  <element name="Ar" formula="Ar" Z="18"><atom unit="g/mole" value="39.948"/></element>
+  <element name="Cr" formula="Cr" Z="24"><atom unit="g/mole" value="51.9961"/></element>
+  <element name="Mn" formula="Mn" Z="25"><atom unit="g/mole" value="54.938"/></element>
+  <element name="Fe" formula="Fe" Z="26"><atom unit="g/mole" value="55.845"/></element>
+  <element name="Ni" formula="Ni" Z="28"><atom unit="g/mole" value="58.6934"/></element>
+  <material name="CARBONFIBERM46J"><D value="1.48" unit="g/cm3"/>
+    <fraction n="0.89335" ref="C"/><fraction n="0.03042" ref="H"/><fraction n="0.07623" ref="O"/></material>
+  <material name="TECAPEEKCF30"><D value="1.38" unit="g/cm3"/>
+    <fraction n="0.85409" ref="C"/><fraction n="0.02937" ref="H"/><fraction n="0.11654" ref="O"/></material>
+  <material name="Kapton"><D value="1.42" unit="g/cm3"/>
+    <fraction n="0.6911278" ref="C"/><fraction n="0.0263634" ref="H"/><fraction n="0.0732713" ref="N"/><fraction n="0.2092375" ref="O"/></material>
+  <material name="WATER" state="liquid"><D value="1.0" unit="g/cm3"/>
+    <fraction n="0.1118983" ref="H"/><fraction n="0.8881017" ref="O"/></material>
+  <material name="Air" state="gas"><D value="0.00114063" unit="g/cm3"/>
+    <fraction n="0.000124" ref="C"/><fraction n="0.755268" ref="N"/><fraction n="0.231781" ref="O"/><fraction n="0.012827" ref="Ar"/></material>
+  <material name="Steel304L"><D value="7.9" unit="g/cm3"/>
+    <fraction n="0.695" ref="Fe"/><fraction n="0.19" ref="Cr"/><fraction n="0.10" ref="Ni"/><fraction n="0.015" ref="Mn"/></material>
+  <material name="G4_Si"><D value="2.33" unit="g/cm3"/><fraction n="1" ref="Si"/></material>
+</materials>

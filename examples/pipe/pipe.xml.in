@@ -1,0 +1,28 @@
+<lccdd>
+  <info name="pipe_example" title="A beam pipe from STEP, with vacuum inside and air outside"
+        author="HEPCad" url="none" status="example" version="1">
+    <comment>The pipe's wall and the space inside it are two solids of one converted model.</comment>
+  </info>
+
+  <includes>
+    <gdmlFile ref="${DD4hepINSTALL}/DDDetectors/compact/elements.xml"/>
+    <gdmlFile ref="${DD4hepINSTALL}/DDDetectors/compact/materials.xml"/>
+  </includes>
+
+  <define>
+    <constant name="world_side" value="2*m"/>
+    <constant name="world_x" value="world_side"/>
+    <constant name="world_y" value="world_side"/>
+    <constant name="world_z" value="world_side"/>
+    <constant name="tracker_region_rmax" value="1*m"/>
+    <constant name="tracker_region_zmax" value="1*m"/>
+  </define>
+
+  <detectors>
+    <detector id="1" name="Pipe" type="HEPCAD_Import">
+      <scene file="@DATA@/scene.json" unmapped="manifest"/>
+      <material cad="Default" name="Air"/>
+      <material cad="G4_Galactic" name="Vacuum"/>
+    </detector>
+  </detectors>
+</lccdd>

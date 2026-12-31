@@ -1,0 +1,16 @@
+<lccdd>
+  <info name="downstream_builder" title="The converted pipe inside a mother volume of a builder of our own" author="HEPCad" url="none" status="test" version="1"/>
+  <includes>
+    <gdmlFile ref="@DD4HEP_INSTALL@/DDDetectors/compact/elements.xml"/>
+    <gdmlFile ref="@DD4HEP_INSTALL@/DDDetectors/compact/materials.xml"/>
+  </includes>
+  <define>
+    <constant name="world_side" value="2*m"/>
+    <constant name="world_x" value="world_side"/>
+    <constant name="world_y" value="world_side"/>
+    <constant name="world_z" value="world_side"/>
+  </define>
+  <detectors>
+    <detector id="2" name="PipeInMother" type="Downstream_PipeInMother" scene="@PIPE@"/>
+  </detectors>
+</lccdd>

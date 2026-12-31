@@ -1,0 +1,7 @@
+Type,Subtype,PartNumber,Rev,Name,Mass,Material
+CAD,Mechanical/Part,Frame,1,Frame,0.01184,CARBONFIBERM46J
+CAD,Mechanical/Part,AirGap,1,AirGap,0.0,Air
+CAD,Mechanical/Part,Sensor,1,Sensor,0.000373,G4_Si
+CAD,Mechanical/Part,Pipe,1,Pipe,0.001249,Kapton
+CAD,Mechanical/Part,Clip,1,Clip,0.003312,TECAPEEKCF30
+CAD,Mechanical/Part,Screw_M2,1,Screw_M2,0.000119,St. Steel EN 1.4306 (304L)

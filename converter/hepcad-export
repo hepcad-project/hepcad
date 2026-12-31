@@ -1,0 +1,8 @@
+#!/bin/bash
+
+# Copyright (C) CERN
+# SPDX-License-Identifier: Apache-2.0
+
+# Runs the converter's export module from the package next to this file.
+here=$(dirname "$(readlink -f "$0")")
+PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m hepcad.export "$@"

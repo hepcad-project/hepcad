@@ -1,0 +1,480 @@
+{
+ "format": "hepcad-scene",
+ "version": 2,
+ "length_unit": "cm",
+ "byte_order": "little",
+ "source": {
+  "step": "brackets.step",
+  "length_unit": "cm",
+  "scale_to_cm": 0.1
+ },
+ "complete": true,
+ "notes": [],
+ "materials": [
+  {
+   "name": "Default",
+   "resolved": false
+  }
+ ],
+ "solids": [
+  {
+   "id": "0:1:1:2",
+   "name": "baseplate",
+   "kind": "mesh",
+   "material": "Default",
+   "file": "facets_baseplate_0_1_1_2.bin",
+   "mesh": "facets_baseplate_0_1_1_2.bin",
+   "triangles": 1092,
+   "files": {
+    "facets_baseplate_0_1_1_2.bin": {
+     "bytes": 39348,
+     "sha256": "a191f7e64f9af638b3c7b9236d7bc70c0d33a171d3cf2a00f8ad37d96baac8b1"
+    }
+   }
+  },
+  {
+   "id": "0:1:1:4",
+   "name": "angle",
+   "kind": "mesh",
+   "material": "Default",
+   "file": "facets_angle_0_1_1_4.bin",
+   "mesh": "facets_angle_0_1_1_4.bin",
+   "triangles": 516,
+   "files": {
+    "facets_angle_0_1_1_4.bin": {
+     "bytes": 18612,
+     "sha256": "750bbacdcfc0ca5003d8cf30995d122fc1c3e90c523fb981f72b319b7f95826a"
+    }
+   }
+  },
+  {
+   "id": "0:1:1:6",
+   "name": "screw",
+   "kind": "mesh",
+   "material": "Default",
+   "file": "facets_screw_0_1_1_6.bin",
+   "mesh": "facets_screw_0_1_1_6.bin",
+   "triangles": 308,
+   "files": {
+    "facets_screw_0_1_1_6.bin": {
+     "bytes": 11124,
+     "sha256": "daf4fb95cf24357c4db88452440a5da1a0a4d13bad35692e1ce5c5e1ed843278"
+    }
+   }
+  },
+  {
+   "id": "0:1:1:7",
+   "name": "hex-nut",
+   "kind": "mesh",
+   "material": "Default",
+   "file": "facets_hex_nut_0_1_1_7.bin",
+   "mesh": "facets_hex_nut_0_1_1_7.bin",
+   "triangles": 128,
+   "files": {
+    "facets_hex_nut_0_1_1_7.bin": {
+     "bytes": 4644,
+     "sha256": "7afce97adb78a51e451098695f5469ddd23f244b61a87429fed600de9bc7f0b4"
+    }
+   }
+  },
+  {
+   "id": "0:1:1:9",
+   "name": "shaft",
+   "kind": "mesh",
+   "material": "Default",
+   "file": "facets_shaft_0_1_1_9.bin",
+   "mesh": "facets_shaft_0_1_1_9.bin",
+   "triangles": 828,
+   "files": {
+    "facets_shaft_0_1_1_9.bin": {
+     "bytes": 29844,
+     "sha256": "15c89c26183abe97b278f54274c353bc9606eb1f78a22a18e38737bf5f0698f4"
+    }
+   }
+  },
+  {
+   "id": "0:1:1:1",
+   "name": "brackets",
+   "kind": "assembly"
+  },
+  {
+   "id": "0:1:1:3",
+   "name": "angle-unit",
+   "kind": "assembly"
+  },
+  {
+   "id": "0:1:1:5",
+   "name": "screw-and-nut",
+   "kind": "assembly"
+  },
+  {
+   "id": "0:1:1:8",
+   "name": "shaft-unit",
+   "kind": "assembly"
+  }
+ ],
+ "placements": [
+  {
+   "parent": "0:1:1:1",
+   "child": "0:1:1:2",
+   "copy": 1,
+   "rotation": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "translation": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "parent": "0:1:1:3",
+   "child": "0:1:1:4",
+   "copy": 2,
+   "rotation": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "translation": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "parent": "0:1:1:5",
+   "child": "0:1:1:6",
+   "copy": 3,
+   "rotation": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "translation": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "parent": "0:1:1:5",
+   "child": "0:1:1:7",
+   "copy": 4,
+   "rotation": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "translation": [
+    0.0,
+    0.0,
+    -2.6500000000000004
+   ]
+  },
+  {
+   "parent": "0:1:1:3",
+   "child": "0:1:1:5",
+   "copy": 5,
+   "rotation": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "translation": [
+    3.5,
+    1.0,
+    0.8
+   ]
+  },
+  {
+   "parent": "0:1:1:3",
+   "child": "0:1:1:5",
+   "copy": 6,
+   "rotation": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "translation": [
+    3.5,
+    3.0,
+    0.8
+   ]
+  },
+  {
+   "parent": "0:1:1:3",
+   "child": "0:1:1:5",
+   "copy": 7,
+   "rotation": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "translation": [
+    5.2,
+    2.0,
+    0.8
+   ]
+  },
+  {
+   "parent": "0:1:1:1",
+   "child": "0:1:1:3",
+   "copy": 8,
+   "rotation": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "translation": [
+    3.0,
+    5.0,
+    1.2000000000000002
+   ]
+  },
+  {
+   "parent": "0:1:1:1",
+   "child": "0:1:1:3",
+   "copy": 9,
+   "rotation": [
+    -1.0,
+    -1.224646799147e-16,
+    0.0,
+    1.224646799147e-16,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "translation": [
+    17.0,
+    9.0,
+    1.2000000000000002
+   ]
+  },
+  {
+   "parent": "0:1:1:1",
+   "child": "0:1:1:3",
+   "copy": 10,
+   "rotation": [
+    0.6636533051296174,
+    -0.43813126603411684,
+    0.6063046134690688,
+    0.6063046134692613,
+    0.789783315705942,
+    -0.09293562244058048,
+    -0.43813126603385055,
+    0.4292823173109631,
+    0.7897833157060896
+   ],
+   "translation": [
+    10.0,
+    7.0,
+    23.200000000000003
+   ]
+  },
+  {
+   "parent": "0:1:1:8",
+   "child": "0:1:1:9",
+   "copy": 11,
+   "rotation": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "translation": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "parent": "0:1:1:8",
+   "child": "0:1:1:7",
+   "copy": 12,
+   "rotation": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "translation": [
+    0.35000000000000003,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "parent": "0:1:1:8",
+   "child": "0:1:1:7",
+   "copy": 13,
+   "rotation": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "translation": [
+    15.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "parent": "0:1:1:1",
+   "child": "0:1:1:8",
+   "copy": 14,
+   "rotation": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "translation": [
+    2.0,
+    7.0,
+    5.2
+   ]
+  }
+ ],
+ "tops": [
+  "0:1:1:1"
+ ],
+ "converter": {
+  "version": {
+   "sources_sha256": "970bde40c81ad233467f7e044011b2451ec520651535151b8e49ca159a0e693d"
+  },
+  "libraries": {
+   "pythonocc": "7.9.0"
+  },
+  "input": {
+   "name": "brackets.step",
+   "bytes": 171972,
+   "sha256": "a2259b26fadf679ab5d786788b301f0885ea9df78b2c0fad41a3d9e26a8a0083"
+  },
+  "mesh": {
+   "meshed": true,
+   "linear_deflection_cm": 0.01,
+   "angular_deflection_rad": 0.5
+  },
+  "options": {
+   "allow_guessed_materials": false,
+   "assign": [],
+   "assign_from_gdml": [],
+   "bom_mass_unit": "kg",
+   "clip_box": null,
+   "clip_deduplicate": "intact",
+   "close_interior": [],
+   "csg": "off",
+   "decompose_timeout": null,
+   "dump_brep": false,
+   "exact_surfaces": "off",
+   "exclude_name": [],
+   "freeform_surfaces": "off",
+   "g4_nist_json": null,
+   "gdml_lenient": false,
+   "hybrid_coarser_min": 500000,
+   "hybrid_mesh": false,
+   "hybrid_precision": "rule",
+   "in_field": null,
+   "include_name": [],
+   "mat_ambiguity_delta": 0.05,
+   "mat_compound_penalty": 0.25,
+   "mat_max_log_density_diff": 0.0,
+   "mat_min_score": 0.35,
+   "mat_w_density": 0.25,
+   "mat_w_token": 0.75,
+   "materials_csv": null,
+   "materials_default": null,
+   "materials_defs": [],
+   "max_cells": null,
+   "max_splits": null,
+   "media_json": null,
+   "medium": [],
+   "mesh": true,
+   "mesh_angular": 0.5,
+   "mesh_check": "on",
+   "mesh_prec": 0.1,
+   "mesh_repair": "on",
+   "mesh_repair_floor": null,
+   "mesh_solid": "hepcad",
+   "name_filter_case_sensitive": false,
+   "recognize_surfaces": "exact",
+   "resolve_body_overlaps": false,
+   "step_read_precision": "auto",
+   "step_unit": "auto"
+  }
+ }
+}

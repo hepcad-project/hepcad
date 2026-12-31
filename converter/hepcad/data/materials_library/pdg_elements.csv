@@ -1,0 +1,32 @@
+# Copyright (C) CERN
+# SPDX-License-Identifier: Apache-2.0
+# Radiation length X0 and nuclear interaction length lambda_I of the elements of the standard library, in g/cm2,
+# from the PDG tables of atomic and nuclear properties, 2024 edition:
+# https://pdg.lbl.gov/2024/AtomicNuclearProperties/ (one page per element, named in the last column).
+symbol,Z,X0_g_cm2,lambda_g_cm2,pdg_page
+H,1,63.04,52,hydrogen_gas
+Be,4,65.19,77.8,beryllium_Be
+B,5,52.68,83.3,boron_B
+C,6,42.7,85.8,carbon_graphite_C
+N,7,37.99,89.7,nitrogen_gas
+O,8,34.24,90.2,oxygen_gas
+F,9,32.93,97.4,fluorine_gas
+Mg,12,25.03,104.1,magnesium_Mg
+Al,13,24.01,107.2,aluminum_Al
+Si,14,21.82,108.4,silicon_Si
+Ar,18,19.55,119.7,argon_gas_Ar
+Ca,20,16.14,119.8,calcium_Ca
+Ti,22,16.16,126.2,titanium_Ti
+V,23,15.84,128.5,vanadium_V
+Cr,24,14.94,129.3,chromium_Cr
+Mn,25,14.64,131.4,manganese_Mn
+Fe,26,13.84,132.1,iron_Fe
+Ni,28,12.68,134.1,nickel_Ni
+Cu,29,12.86,137.3,copper_Cu
+Zn,30,12.43,138.5,zinc_Zn
+Br,35,11.42,147.2,bromine_liquid
+Zr,40,10.2,153.4,zirconium_Zr
+Nb,41,9.92,154.3,niobium_Nb
+Mo,42,9.8,155.8,molybdenum_Mo
+W,74,6.76,191.9,tungsten_W
+Pb,82,6.37,199.6,lead_Pb

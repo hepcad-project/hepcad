@@ -1,0 +1,368 @@
+{
+ "generator": "hepcad-export",
+ "source": "source.root",
+ "mediumParamOrder": [
+  "isvol",
+  "ifield",
+  "fieldm",
+  "tmaxfd",
+  "stemax",
+  "deemax",
+  "epsil",
+  "stmin"
+ ],
+ "bodyOfAssembly": {
+  "World__body": "World"
+ },
+ "carvedComplete": {},
+ "nBodies": 1,
+ "nMedia": 9,
+ "nParts": 9,
+ "media": {
+  "CARBONFIBERM46J": {
+   "name": "CARBONFIBERM46J",
+   "id": 1,
+   "params": {
+    "isvol": 0.0,
+    "ifield": 2.0,
+    "fieldm": 10.0,
+    "tmaxfd": -20.0,
+    "stemax": -0.01,
+    "deemax": -0.3,
+    "epsil": 0.1,
+    "stmin": -0.8
+   },
+   "material": {
+    "name": "CARBONFIBERM46J",
+    "class": "TGeoMixture",
+    "Z": 6.000360000000001,
+    "A": 11.980054641799999,
+    "density": 1.48,
+    "radLen": 28.411253797986934,
+    "intLen": 52.5184316252107,
+    "isMixture": true,
+    "nElements": 3,
+    "elements": [
+     {
+      "Z": 6.0,
+      "A": 12.0107,
+      "W": 0.89335
+     },
+     {
+      "Z": 1.0,
+      "A": 1.00794,
+      "W": 0.03042
+     },
+     {
+      "Z": 8.0,
+      "A": 15.9994,
+      "W": 0.07623
+     }
+    ]
+   }
+  },
+  "Air": {
+   "name": "Air",
+   "id": 5,
+   "params": {
+    "isvol": 0.0,
+    "ifield": 1.0,
+    "fieldm": 15.0,
+    "tmaxfd": 10.0,
+    "stemax": -1.0,
+    "deemax": -0.1,
+    "epsil": 0.1,
+    "stmin": -10.0
+   },
+   "material": {
+    "name": "Air",
+    "class": "TGeoMixture",
+    "Z": 7.3727540000000005,
+    "A": 14.8010715498,
+    "density": 0.00114063,
+    "radLen": 31978.130454854567,
+    "intLen": 75021.13062674068,
+    "isMixture": true,
+    "nElements": 4,
+    "elements": [
+     {
+      "Z": 6.0,
+      "A": 12.0107,
+      "W": 0.000124
+     },
+     {
+      "Z": 7.0,
+      "A": 14.0067,
+      "W": 0.755268
+     },
+     {
+      "Z": 8.0,
+      "A": 15.9994,
+      "W": 0.231781
+     },
+     {
+      "Z": 18.0,
+      "A": 39.948,
+      "W": 0.012827
+     }
+    ]
+   }
+  },
+  "G4_Si": {
+   "name": "G4_Si",
+   "id": 7,
+   "params": {
+    "isvol": 0.0,
+    "ifield": 2.0,
+    "fieldm": 10.0,
+    "tmaxfd": -20.0,
+    "stemax": -0.01,
+    "deemax": -0.3,
+    "epsil": 0.1,
+    "stmin": -0.8
+   },
+   "material": {
+    "name": "G4_Si",
+    "class": "TGeoMaterial",
+    "Z": 14.0,
+    "A": 28.08536146,
+    "density": 2.33,
+    "radLen": 9.349548486527206,
+    "intLen": 45.75327799241397,
+    "isMixture": false
+   }
+  },
+  "TECAPEEKCF30": {
+   "name": "TECAPEEKCF30",
+   "id": 2,
+   "params": {
+    "isvol": 0.0,
+    "ifield": 2.0,
+    "fieldm": 10.0,
+    "tmaxfd": -20.0,
+    "stemax": -0.01,
+    "deemax": -0.3,
+    "epsil": 0.1,
+    "stmin": -0.8
+   },
+   "material": {
+    "name": "TECAPEEKCF30",
+    "class": "TGeoMixture",
+    "Z": 6.08623,
+    "A": 12.1523920368,
+    "density": 1.38,
+    "radLen": 30.166235205110226,
+    "intLen": 56.59777013779591,
+    "isMixture": true,
+    "nElements": 3,
+    "elements": [
+     {
+      "Z": 6.0,
+      "A": 12.0107,
+      "W": 0.85409
+     },
+     {
+      "Z": 1.0,
+      "A": 1.00794,
+      "W": 0.02937
+     },
+     {
+      "Z": 8.0,
+      "A": 15.9994,
+      "W": 0.11654
+     }
+    ]
+   }
+  },
+  "Kapton": {
+   "name": "Kapton",
+   "id": 3,
+   "params": {
+    "isvol": 0.0,
+    "ifield": 2.0,
+    "fieldm": 10.0,
+    "tmaxfd": -20.0,
+    "stemax": -0.01,
+    "deemax": -0.3,
+    "epsil": 0.1,
+    "stmin": -0.8
+   },
+   "material": {
+    "name": "Kapton",
+    "class": "TGeoMixture",
+    "Z": 6.3599293,
+    "A": 12.701464968066,
+    "density": 1.42,
+    "radLen": 28.409452199147484,
+    "intLen": 55.866784181119115,
+    "isMixture": true,
+    "nElements": 4,
+    "elements": [
+     {
+      "Z": 6.0,
+      "A": 12.0107,
+      "W": 0.6911278
+     },
+     {
+      "Z": 1.0,
+      "A": 1.00794,
+      "W": 0.0263634
+     },
+     {
+      "Z": 7.0,
+      "A": 14.0067,
+      "W": 0.0732713
+     },
+     {
+      "Z": 8.0,
+      "A": 15.9994,
+      "W": 0.2092375
+     }
+    ]
+   }
+  },
+  "Steel304L": {
+   "name": "Steel304L",
+   "id": 6,
+   "params": {
+    "isvol": 0.0,
+    "ifield": 2.0,
+    "fieldm": 10.0,
+    "tmaxfd": -20.0,
+    "stemax": -0.01,
+    "deemax": -0.3,
+    "epsil": 0.1,
+    "stmin": -0.8
+   },
+   "material": {
+    "name": "Steel304L",
+    "class": "TGeoMixture",
+    "Z": 25.805000000000003,
+    "A": 55.384944,
+    "density": 7.9,
+    "radLen": 1.7609502808347497,
+    "intLen": 16.85576633029842,
+    "isMixture": true,
+    "nElements": 4,
+    "elements": [
+     {
+      "Z": 26.0,
+      "A": 55.845,
+      "W": 0.695
+     },
+     {
+      "Z": 24.0,
+      "A": 51.9961,
+      "W": 0.19
+     },
+     {
+      "Z": 28.0,
+      "A": 58.6934,
+      "W": 0.1
+     },
+     {
+      "Z": 25.0,
+      "A": 54.938,
+      "W": 0.015
+     }
+    ]
+   }
+  },
+  "WATER": {
+   "name": "WATER",
+   "id": 4,
+   "params": {
+    "isvol": 0.0,
+    "ifield": 2.0,
+    "fieldm": 10.0,
+    "tmaxfd": -20.0,
+    "stemax": -0.01,
+    "deemax": -0.3,
+    "epsil": 0.1,
+    "stmin": -0.8
+   },
+   "material": {
+    "name": "WATER",
+    "class": "TGeoMixture",
+    "Z": 7.2167119,
+    "A": 14.321881111482,
+    "density": 1.0,
+    "radLen": 35.75856619664169,
+    "intLen": 75.51672825163186,
+    "isMixture": true,
+    "nElements": 2,
+    "elements": [
+     {
+      "Z": 1.0,
+      "A": 1.00794,
+      "W": 0.1118983
+     },
+     {
+      "Z": 8.0,
+      "A": 15.9994,
+      "W": 0.8881017
+     }
+    ]
+   }
+  },
+  "dummy": {
+   "name": "dummy",
+   "id": 0,
+   "params": {
+    "isvol": 0.0,
+    "ifield": 0.0,
+    "fieldm": 0.0,
+    "tmaxfd": 0.0,
+    "stemax": 0.0,
+    "deemax": 0.0,
+    "epsil": 0.0,
+    "stmin": 0.0
+   },
+   "material": {
+    "name": "dummy",
+    "class": "TGeoMaterial",
+    "Z": 0.0,
+    "A": 0.0,
+    "density": 0.0,
+    "radLen": 0.0,
+    "intLen": 0.0,
+    "isMixture": false
+   }
+  },
+  "WorldVac": {
+   "name": "WorldVac",
+   "id": 9999,
+   "params": {
+    "isvol": 0.0,
+    "ifield": 0.0,
+    "fieldm": 0.0,
+    "tmaxfd": 0.0,
+    "stemax": 0.0,
+    "deemax": 0.0,
+    "epsil": 0.0,
+    "stmin": 0.0
+   },
+   "material": {
+    "name": "WorldVac",
+    "class": "TGeoMaterial",
+    "Z": 0.0,
+    "A": 0.0,
+    "density": 0.0,
+    "radLen": 1e+30,
+    "intLen": 1e+30,
+    "isMixture": false
+   }
+  }
+ },
+ "parts": {
+  "Frame": "CARBONFIBERM46J",
+  "AirGap": "Air",
+  "Sensor": "G4_Si",
+  "Shim": "TECAPEEKCF30",
+  "Pipe": "Kapton",
+  "Clip": "TECAPEEKCF30",
+  "Screw_M2": "Steel304L",
+  "Pipe_interior": "WATER",
+  "World__body": "WorldVac"
+ }
+}

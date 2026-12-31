@@ -1,0 +1,34 @@
+<lccdd>
+  <info name="hepcad_gaudi_test" title="HEPCad Gaudi test" author="HEPCad" url="none" status="test" version="1">
+    <comment>The example bracket assembly (examples/models) in an air world, with its base plate sensitive.</comment>
+  </info>
+
+  <includes>
+    <gdmlFile ref="${DD4hepINSTALL}/DDDetectors/compact/elements.xml"/>
+    <gdmlFile ref="${DD4hepINSTALL}/DDDetectors/compact/materials.xml"/>
+  </includes>
+
+  <define>
+    <constant name="world_side" value="6*m"/>
+    <constant name="world_x" value="world_side"/>
+    <constant name="world_y" value="world_side"/>
+    <constant name="world_z" value="world_side"/>
+    <constant name="tracker_region_rmax" value="world_side"/>
+    <constant name="tracker_region_zmax" value="world_side"/>
+  </define>
+
+  <readouts>
+    <readout name="CADHits"><id>system:8,l1:8,l2:8,l3:8,l4:8</id></readout>
+  </readouts>
+
+  <detectors>
+    <!-- Moved so that the base plate, 20 cm by 14 cm, is centred on the z axis. -->
+    <detector id="7" name="CAD" type="HEPCAD_Import" readout="CADHits">
+      <scene file="@DATA@/brackets/scene.json" unmapped="manifest"/>
+      <position x="-10*cm" y="-7*cm" z="50*cm"/>
+      <material cad="Default" name="Aluminum"/>
+      <sensitive type="tracker"/>
+      <sensitive_volume name="baseplate"/>
+    </detector>
+  </detectors>
+</lccdd>

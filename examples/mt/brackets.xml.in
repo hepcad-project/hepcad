@@ -1,0 +1,29 @@
+<lccdd>
+  <info name="hepcad_g4mt_brackets" title="HEPCad multithreaded gate" author="HEPCad" url="none" status="test" version="1">
+    <comment>The example bracket assembly (examples/models) in an air world, for g4mt-gate.sh.</comment>
+  </info>
+
+  <includes>
+    <gdmlFile ref="${DD4hepINSTALL}/DDDetectors/compact/elements.xml"/>
+    <gdmlFile ref="${DD4hepINSTALL}/DDDetectors/compact/materials.xml"/>
+  </includes>
+
+  <define>
+    <constant name="world_side" value="6*m"/>
+    <constant name="world_x" value="world_side"/>
+    <constant name="world_y" value="world_side"/>
+    <constant name="world_z" value="world_side"/>
+    <constant name="tracker_region_rmax" value="world_side"/>
+    <constant name="tracker_region_zmax" value="world_side"/>
+  </define>
+
+  <detectors>
+    <!-- Moved so that the base plate, 20 cm by 14 cm, is centred on the z axis and the particles start in the air
+         just above it. -->
+    <detector id="7" name="CAD" type="HEPCAD_Import">
+      <scene file="@DATA@/brackets/scene.json" unmapped="manifest" @SCENE_OPTIONS@/>
+      <position x="-10*cm" y="-7*cm" z="-2*cm"/>
+      <material cad="Default" name="Aluminum"/>
+    </detector>
+  </detectors>
+</lccdd>

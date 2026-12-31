@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gdml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <define>
+    <constant name="TWOPI" value="2*pi"/>
+    <position name="center" x="0" y="0" z="0" unit="mm"/>
+  </define>
+<materials>
+  <material name="Weave_Cloth">
+    <D value="1.71" unit="g/cm3"/>
+    <fraction n="0.26" ref="G4_Si"/>
+    <fraction n="0.44" ref="G4_O"/>
+    <fraction n="0.27" ref="G4_C"/>
+    <fraction n="0.03" ref="G4_H"/>
+  </material>
+  <material name="Laminate_Core">
+    <D value="2.57" unit="g/cm3"/>
+    <fraction n="0.47" ref="G4_Cu"/>
+    <fraction n="0.53" ref="Weave_Cloth"/>
+  </material>
+  <material name="Oxide_Base">
+    <D value="3.22" unit="g/cm3"/>
+    <fraction n="0.58" ref="G4_Al"/>
+    <fraction n="0.42" ref="G4_O"/>
+  </material>
+  <material name="Spinel_Base">
+    <D value="4.31" unit="g/cm3"/>
+    <fraction n="0.17" ref="G4_Mg"/>
+    <fraction n="0.38" ref="G4_Al"/>
+    <fraction n="0.45" ref="G4_O"/>
+  </material>
+  <material name="Thin_Film">
+    <fraction n="0.83" ref="Oxide_Base"/>
+    <fraction n="0.11" ref="G4_Ni"/>
+    <fraction n="0.06" ref="G4_Sn"/>
+  </material>
+  <material name="Thick_Film">
+    <fraction n="0.79" ref="Spinel_Base"/>
+    <fraction n="0.13" ref="G4_Ni"/>
+    <fraction n="0.08" ref="G4_Sn"/>
+  </material>
+  <material name="Under_Fill">
+    <fraction n="0.64" ref="Thick_Film"/>
+    <fraction n="0.36" ref="Thin_Film"/>
+  </material>
+  <material name="Phenol_Resin">
+    <composite n="7" ref="G4_C"/>
+    <composite n="6" ref="G4_H"/>
+    <composite n="1" ref="G4_O"/>
+  </material>
+  <material name="Pot_Mix">
+    <fraction n="0.74" ref="G4_Pyrex_Glass"/>
+    <fraction n="0.26" ref="Phenol_Resin"/>
+  </material>
+  <material name="Carrier_Mix">
+    <fraction n="0.33" ref="G4_Cu"/>
+    <fraction n="0.67" ref="Weave_Cloth"/>
+  </material>
+  <material name="Logic_Block">
+    <D value="2.41" unit="g/cm3"/>
+    <fraction n="0.36" ref="Pot_Mix"/>
+    <fraction n="0.07" ref="G4_Si"/>
+    <fraction n="0.34" ref="Carrier_Mix"/>
+    <fraction n="0.06" ref="Bond_Alloy"/>
+    <fraction n="0.17" ref="G4_AIR"/>
+  </material>
+  <material name="Socket_Shell">
+    <composite n="13" ref="G4_C"/>
+    <composite n="9" ref="G4_H"/>
+    <composite n="3" ref="G4_O"/>
+  </material>
+  <material name="Socket_Pins">
+    <fraction n="0.92" ref="G4_Cu"/>
+    <fraction n="0.08" ref="G4_Zn"/>
+  </material>
+  <material name="Socket_Body">
+    <fraction n="0.37" ref="Socket_Pins"/>
+    <fraction n="0.62" ref="Socket_Shell"/>
+  </material>
+  <material name="Lens_Mount">
+    <fraction n="1" ref="G4_POLYCARBONATE"/>
+  </material>
+  <material name="Optic_Frame">
+    <fraction n="0.41" ref="G4_Cu"/>
+    <fraction n="0.59" ref="Weave_Cloth"/>
+  </material>
+  <material name="Optic_Module">
+    <fraction n="0.55" ref="Lens_Mount"/>
+    <fraction n="0.45" ref="Optic_Frame"/>
+  </material>
+  <material name="Coil_Wire">
+    <fraction n="0.86" ref="G4_Cu"/>
+    <fraction n="0.14" ref="G4_Fe"/>
+  </material>
+  <material name="Coil_Covered">
+    <fraction n="0.71" ref="Coil_Wire"/>
+    <fraction n="0.286" ref="G4_Fe"/>
+  </material>
+  <material name="Coil_Bare">
+    <fraction n="0.66" ref="Coil_Wire"/>
+    <fraction n="0.34" ref="G4_AIR"/>
+  </material>
+</materials>
+  <solids>
+    <box name="TrayBox" x="130" y="90" z="24" lunit="mm"/>
+    <box name="Base_Layer_shape" x="70" y="44" z="1.4" lunit="mm"/>
+    <box name="filter_bank_00_shape" x="5.5" y="3.5" z="0.9" lunit="mm"/>
+    <box name="filter_bank_01_shape" x="5.5" y="3.5" z="0.9" lunit="mm"/>
+    <box name="filter_bank_02_shape" x="5.5" y="3.5" z="0.9" lunit="mm"/>
+    <box name="filter_bank_03_shape" x="5.5" y="3.5" z="0.9" lunit="mm"/>
+    <box name="logic_00_shape" x="9.5" y="9.5" z="1.1" lunit="mm"/>
+    <box name="logic_01_shape" x="9.5" y="9.5" z="1.1" lunit="mm"/>
+    <box name="socket_00_shape" x="21" y="4.5" z="2.6" lunit="mm"/>
+    <box name="socket_01_shape" x="21" y="4.5" z="2.6" lunit="mm"/>
+    <box name="optic_00_shape" x="11" y="6.5" z="3.3" lunit="mm"/>
+    <box name="coil_covered_00_shape" x="6.5" y="6.5" z="2.2" lunit="mm"/>
+    <box name="coil_bare_00_shape" x="4.5" y="4.5" z="1.7" lunit="mm"/>
+  </solids>
+  <structure>
+    <volume name="Base_Layer">
+      <materialref ref="Laminate_Core"/>
+      <solidref ref="Base_Layer_shape"/>
+    </volume>
+    <volume name="filter_bank_00">
+      <materialref ref="Under_Fill"/>
+      <solidref ref="filter_bank_00_shape"/>
+    </volume>
+    <volume name="filter_bank_01">
+      <materialref ref="Under_Fill"/>
+      <solidref ref="filter_bank_01_shape"/>
+    </volume>
+    <volume name="filter_bank_02">
+      <materialref ref="Under_Fill"/>
+      <solidref ref="filter_bank_02_shape"/>
+    </volume>
+    <volume name="filter_bank_03">
+      <materialref ref="Under_Fill"/>
+      <solidref ref="filter_bank_03_shape"/>
+    </volume>
+    <volume name="logic_00">
+      <materialref ref="Logic_Block"/>
+      <solidref ref="logic_00_shape"/>
+    </volume>
+    <volume name="logic_01">
+      <materialref ref="Logic_Block"/>
+      <solidref ref="logic_01_shape"/>
+    </volume>
+    <volume name="socket_00">
+      <materialref ref="Socket_Body"/>
+      <solidref ref="socket_00_shape"/>
+    </volume>
+    <volume name="socket_01">
+      <materialref ref="Socket_Body"/>
+      <solidref ref="socket_01_shape"/>
+    </volume>
+    <volume name="optic_00">
+      <materialref ref="Optic_Module"/>
+      <solidref ref="optic_00_shape"/>
+    </volume>
+    <volume name="coil_covered_00">
+      <materialref ref="Coil_Covered"/>
+      <solidref ref="coil_covered_00_shape"/>
+    </volume>
+    <volume name="coil_bare_00">
+      <materialref ref="Coil_Bare"/>
+      <solidref ref="coil_bare_00_shape"/>
+    </volume>
+    <assembly name="sampleCard">
+      <physvol name="Base_Layer_pv">
+        <volumeref ref="Base_Layer"/>
+        <position name="Base_Layer_pos" x="0" y="0" z="0" unit="mm"/>
+      </physvol>
+      <physvol name="filter_bank_00_pv">
+        <volumeref ref="filter_bank_00"/>
+        <position name="filter_bank_00_pos" x="-27" y="-14" z="1.15" unit="mm"/>
+      </physvol>
+      <physvol name="filter_bank_01_pv">
+        <volumeref ref="filter_bank_01"/>
+        <position name="filter_bank_01_pos" x="-9" y="-14" z="1.15" unit="mm"/>
+      </physvol>
+      <physvol name="filter_bank_02_pv">
+        <volumeref ref="filter_bank_02"/>
+        <position name="filter_bank_02_pos" x="9" y="-14" z="1.15" unit="mm"/>
+      </physvol>
+      <physvol name="filter_bank_03_pv">
+        <volumeref ref="filter_bank_03"/>
+        <position name="filter_bank_03_pos" x="27" y="-14" z="1.15" unit="mm"/>
+      </physvol>
+      <physvol name="logic_00_pv">
+        <volumeref ref="logic_00"/>
+        <position name="logic_00_pos" x="-22" y="2" z="1.25" unit="mm"/>
+      </physvol>
+      <physvol name="logic_01_pv">
+        <volumeref ref="logic_01"/>
+        <position name="logic_01_pos" x="22" y="2" z="1.25" unit="mm"/>
+      </physvol>
+      <physvol name="socket_00_pv">
+        <volumeref ref="socket_00"/>
+        <position name="socket_00_pos" x="-22" y="16" z="2" unit="mm"/>
+      </physvol>
+      <physvol name="socket_01_pv">
+        <volumeref ref="socket_01"/>
+        <position name="socket_01_pos" x="22" y="16" z="2" unit="mm"/>
+      </physvol>
+      <physvol name="optic_00_pv">
+        <volumeref ref="optic_00"/>
+        <position name="optic_00_pos" x="0" y="5" z="2.35" unit="mm"/>
+      </physvol>
+      <physvol name="coil_covered_00_pv">
+        <volumeref ref="coil_covered_00"/>
+        <position name="coil_covered_00_pos" x="-8" y="-4" z="1.8" unit="mm"/>
+      </physvol>
+      <physvol name="coil_bare_00_pv">
+        <volumeref ref="coil_bare_00"/>
+        <position name="coil_bare_00_pos" x="9" y="-4" z="1.55" unit="mm"/>
+      </physvol>
+    </assembly>
+    <volume name="trayWorld">
+      <materialref ref="G4_AIR"/>
+      <solidref ref="TrayBox"/>
+      <physvol name="card_pv">
+        <volumeref ref="sampleCard"/>
+        <positionref ref="center"/>
+      </physvol>
+    </volume>
+  </structure>
+  <setup name="Default" version="1.0">
+    <world ref="trayWorld"/>
+  </setup>
+</gdml>

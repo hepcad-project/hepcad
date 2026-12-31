@@ -1,0 +1,6 @@
+# Copyright (C) CERN
+# SPDX-License-Identifier: Apache-2.0
+
+# LeakSanitizer suppressions of known leaks, one frame each: LSAN_OPTIONS=suppressions=<this file>
+# The elements of a mixture live as long as the process, because TGeoMixture does not own them.
+leak:newUnownedElement
