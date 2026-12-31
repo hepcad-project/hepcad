@@ -51,6 +51,9 @@ ALLOW = [
     "QUxJQ0UncyAoc3RhY2t8Q1ZNRlN8Uk9PVHxyZWNpcGUgY29sbGVjdGlvbil8QUxJQ0UgbW9kdWxlc3wvY3ZtZnMvYWxpY2VcLmNl"
     "cm5cLmNofCg/PD1cZC1cZFxkKS1hbGljZVxkKy1cZCtcYnwtLWRlZmF1bHRzIG8yXGI="),
      "a software stack as an install route: a distribution, not a user"),
+    (r"^README\.md$", decoded(
+        "QUxJQ0UgZXhwZXJpbWVudCBhdCBDRVJOfEFsaWNlTzIgc2ltdWxhdGlvbiBzb2Z0d2FyZQ=="),
+     "provenance: the README's background names the project the library came from"),
     (r".", decoded(
         "KD88IVtcdy1dKS1PWzAtM3NdXGI="),
      "the compiler's optimisation flag"),
