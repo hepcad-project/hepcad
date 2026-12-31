@@ -12,7 +12,7 @@ Together, these components make it possible to use engineering geometry in simul
 
 - **Navigation on exact CAD surfaces.** Unlike conventional CAD-to-simulation conversion approaches that rely primarily on tessellated representations, HEPCad introduces dedicated solid implementations that navigate directly on the original CAD surfaces. This includes planes, cylinders, cones, spheres, tori and free-form B-spline surfaces, without introducing faceting errors. Thin structures, coatings and other geometrical details can therefore retain their original dimensions and shape.
 
-- **Efficient navigation.** Solids share a common bounding-volume hierarchy (BVH) infrastructure. Tessellated parts navigate 1.3–26× faster per ray than the tessellated solid of Geant4 11.4, and a full detector model simulates 3.4× faster per event. Embree acceleration is also available for mesh navigation.
+- **Efficient navigation.** Solids share a common bounding-volume hierarchy (BVH) infrastructure. Tessellated parts navigate 1.3–26× faster per ray than the tessellated solid of Geant4 11.4, and a full detector model simulates 3.4× faster per event. The BVH is served by an internally shipped implementation or, optionally, by Intel Embree, which adds SIMD-accelerated ray queries for meshes.
 
 - **Hybrid representations.** Combine coarse tessellated geometry for fast spatial rejection with exact surface calculations for the final intersection. This provides a way to retain geometric precision without paying the full navigation cost everywhere.
 
